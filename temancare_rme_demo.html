@@ -1,29 +1,77 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>TemanCare | RME</title>
 <style>
 :root{--pink:#e79ab4;--deep:#bd6486;--pale:#fff3f7;--bg:#fff9fb;--ink:#493740;--muted:#8c7881;--line:#f0dce4;--white:#fff;--green:#4d9878}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
 aside{background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column}
-.logo{display:flex;gap:10px;align-items:center;padding:0 8px 25px;font-weight:850;font-size:19px}.logo i{font-style:normal;background:var(--pale);color:var(--deep);border-radius:13px;padding:10px;font-size:20px}
-.profile{padding:13px;background:var(--pale);border-radius:14px;margin-bottom:20px}.profile strong{display:block;word-break:break-word}.profile small{color:var(--muted);display:block;margin-top:2px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 8px 25px;font-weight:850;font-size:19px}
+.logo i{font-style:normal;background:var(--pale);color:var(--deep);border-radius:13px;padding:10px;font-size:20px}
+.profile{padding:13px;background:var(--pale);border-radius:14px;margin-bottom:20px}
+.profile strong{display:block;word-break:break-word}
+.profile small{color:var(--muted);display:block;margin-top:2px}
 .navlabel{font-size:10px;font-weight:800;letter-spacing:1px;color:#ad9ba2;padding:12px 10px 7px}
-.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#77636d;margin:2px 0;font-weight:650}.nav button.active,.nav button:hover{background:var(--pale);color:var(--deep)}
-main{min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:12px}
-.top h2{font-size:16px;margin:0}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.role{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
-.content{max-width:1200px;padding:28px 30px;margin:auto}.welcome{background:linear-gradient(110deg,#f9d8e4,#fff0f5);border-radius:20px;padding:24px 27px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.welcome h1{margin:0 0 7px;font-size:25px}.welcome p{margin:0;color:#806873;line-height:1.5}.welcome .symbol{font-size:48px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin:7px 0}.stat small{color:var(--green)}
-.panel{padding:19px;margin-bottom:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}.panelhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750}.primary{background:var(--deep);color:white}.soft{background:var(--pale);color:var(--deep);border:1px solid var(--line)}.danger{background:#fff0f0;color:#b64b58}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #f4e9ed;font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}td button{margin-right:4px}.tag{display:inline-block;border-radius:20px;background:#eaf6f0;color:#428666;padding:5px 9px;font-size:11px;font-weight:700}.tag.warn{background:#fff3d9;color:#8a6318}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink)}
-.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.hidden{display:none!important}
-.chatbox{border:1px solid var(--line);border-radius:13px;overflow:hidden}.messages{height:300px;overflow:auto;padding:15px;background:#fffafd;display:flex;flex-direction:column;gap:10px}.bubble{max-width:78%;padding:10px 13px;border-radius:13px;background:#f8edf1;line-height:1.45}.bubble.me{align-self:flex-end;background:#f5c9d9}.bubble small{display:block;font-size:10px;color:#8a727c;margin-top:4px;text-align:right}.sendrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.sendrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px}
-.empty{text-align:center;padding:30px;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f1e1b9;color:#76613c;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:12px;margin-top:16px}
-.auth-overlay{position:fixed;inset:0;background:rgba(73,55,64,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}.auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(73,55,64,.16)}.auth-card h3{margin:0 0 6px}.auth-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#493740;color:white;padding:11px 16px;border-radius:10px;display:none;z-index:30}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#77636d;margin:2px 0;font-weight:650}
+.nav button.active,.nav button:hover{background:var(--pale);color:var(--deep)}
+main{min-width:0}
+.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:12px}
+.top h2{font-size:16px;margin:0}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+.content{max-width:1200px;padding:28px 30px;margin:auto}
+.welcome{background:linear-gradient(110deg,#f9d8e4,#fff0f5);border-radius:20px;padding:24px 27px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.welcome h1{margin:0 0 7px;font-size:25px}
+.welcome p{margin:0;color:#806873;line-height:1.5}
+.welcome .symbol{font-size:48px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px}
+.stat{padding:17px}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;margin:7px 0}
+.stat small{color:var(--green)}
+.panel{padding:19px;margin-bottom:18px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.panelhead h3{margin:0;font-size:16px}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750}
+.primary{background:var(--deep);color:#fff}
+.soft{background:var(--pale);color:var(--deep);border:1px solid var(--line)}
+.danger{background:#fff0f0;color:#b64b58}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #f4e9ed;font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td button{margin-right:4px}
+.tag{display:inline-block;border-radius:20px;background:#eaf6f0;color:#428666;padding:5px 9px;font-size:11px;font-weight:700}
+.tag.warn{background:#fff3d9;color:#8a6318}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px}
+.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);outline:none}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}
+.hidden{display:none!important}
+.chatbox{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.messages{height:300px;overflow:auto;padding:15px;background:#fffafd;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:78%;padding:10px 13px;border-radius:13px;background:#f8edf1;line-height:1.45}
+.bubble.me{align-self:flex-end;background:#f5c9d9}
+.bubble small{display:block;font-size:10px;color:#8a727c;margin-top:4px;text-align:right}
+.sendrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sendrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f1e1b9;color:#76613c;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:12px;margin-top:16px}
+.auth-overlay{position:fixed;inset:0;background:rgba(73,55,64,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(73,55,64,.16)}
+.auth-card h3{margin:0 0 6px}
+.auth-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#493740;color:#fff;padding:11px 16px;border-radius:10px;display:none;z-index:30}
 footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
 @media(max-width:850px){.app{grid-template-columns:1fr}aside{padding:12px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:0 5px 10px}.profile{display:none}.nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:18px}.top{padding:0 18px;height:auto;min-height:70px;padding-top:10px;padding-bottom:10px}}
 @media(max-width:500px){.cards{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.welcome{padding:18px}.welcome h1{font-size:20px}.welcome .symbol{font-size:35px}.formgrid{grid-template-columns:1fr}table{min-width:570px}.tablewrap{overflow:auto}.top h2{font-size:14px}}
@@ -31,100 +79,636 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
 </head>
 <body>
 <div class="app">
-<aside>
- <div class="logo"><i>♡</i><span>TemanCare</span></div>
- <div class="profile"><strong id="sideName">Memuat...</strong><small id="sideRole">Petugas kesehatan</small><small id="syncBadge">Mode: Lokal</small></div>
- <div class="navlabel">MENU UTAMA</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
-  <button data-page="patients">♙ &nbsp; Data Pasien</button>
-  <button data-page="records">▤ &nbsp; Rekam Medis</button>
-  <button data-page="consult">♡ &nbsp; Komunikasi</button>
-  <button data-page="schedule">▦ &nbsp; Jadwal Kontrol</button>
- </nav>
- <div class="navlabel">LAINNYA</div>
- <nav class="nav"><button data-page="about">ⓘ &nbsp; Tentang Sistem</button></nav>
-</aside>
-<main>
- <header class="top">
-  <h2 id="pageTitle">Dashboard</h2>
-  <div class="top-right">
-   <select class="role" id="roleSelect" aria-label="Pilih peran">
-    <option value="Perawat">Mode Perawat</option>
-    <option value="Pasien">Mode Pasien</option>
-    <option value="Admin">Mode Admin</option>
-   </select>
-   <button class="btn soft" id="authBtn" onclick="openAuthModal()">Masuk / Akun</button>
-   <button class="btn danger hidden" id="logoutBtn" onclick="signOut()">Keluar</button>
-   <span>🌸</span>
+  <aside>
+    <div class="logo"><i>♡</i><span>TemanCare</span></div>
+    <div class="profile">
+      <strong id="sideName">Memuat...</strong>
+      <small id="sideRole">Petugas kesehatan</small>
+      <small id="syncBadge">Mode: Lokal</small>
+    </div>
+    <div class="navlabel">MENU UTAMA</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
+      <button data-page="patients">♙ &nbsp; Data Pasien</button>
+      <button data-page="records">▤ &nbsp; Rekam Medis</button>
+      <button data-page="consult">♡ &nbsp; Komunikasi</button>
+      <button data-page="schedule">▦ &nbsp; Jadwal Kontrol</button>
+    </nav>
+    <div class="navlabel">LAINNYA</div>
+    <nav class="nav">
+      <button data-page="about">ⓘ &nbsp; Tentang Sistem</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="top-right">
+        <select class="role" id="roleSelect" aria-label="Pilih peran">
+          <option value="Perawat">Mode Perawat</option>
+          <option value="Pasien">Mode Pasien</option>
+          <option value="Admin">Mode Admin</option>
+        </select>
+        <button class="btn soft" id="authBtn" type="button">Masuk / Akun</button>
+        <button class="btn danger hidden" id="logoutBtn" type="button">Keluar</button>
+        <span>🌸</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="dashboard" class="page">
+        <div class="welcome">
+          <div>
+            <h1>Selamat datang di TemanCare</h1>
+            <p>Sistem demo multi-user untuk pencatatan RME dan komunikasi perawatan pasien.</p>
+          </div>
+          <div class="symbol">🩺</div>
+        </div>
+        <div class="cards">
+          <div class="stat"><span>Total pasien</span><strong id="statPatients">0</strong><small id="subPatients">Sinkronisasi cloud</small></div>
+          <div class="stat"><span>Catatan medis</span><strong id="statRecords">0</strong><small>Rekam medis bersama</small></div>
+          <div class="stat"><span>Jadwal kontrol</span><strong id="statSchedules">0</strong><small>Jadwal terpusat</small></div>
+          <div class="stat"><span>Pesan chat</span><strong id="statMessages">0</strong><small>Realtime aktif</small></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead">
+            <h3>Aktivitas terbaru</h3>
+            <button class="btn soft" id="managePatientsBtn" type="button">Kelola pasien</button>
+          </div>
+          <div id="recentList" class="muted">Belum ada aktivitas. Tambahkan data pasien untuk memulai demo.</div>
+        </div>
+        <div class="notice"><b>Penting:</b> Prototipe publik ini hanya untuk uji coba data fiktif. Penggunaan klinis nyata memerlukan RBAC ketat per baris (RLS), enkripsi, audit log, pencadangan, persetujuan pasien, dan kepatuhan regulasi RME.</div>
+      </section>
+
+      <section id="patients" class="page hidden">
+        <div class="panel">
+          <div class="panelhead">
+            <div>
+              <h3>Data Pasien</h3>
+              <small class="muted">Tersimpan bersama antar-user saat cloud aktif</small>
+            </div>
+            <button class="btn primary" id="addPatientBtn" type="button">+ Tambah Pasien</button>
+          </div>
+          <div id="patientForm" class="hidden">
+            <div class="formgrid">
+              <div class="field"><label for="pName">Nama pasien *</label><input id="pName" placeholder="Contoh: Pasien Demo"></div>
+              <div class="field"><label for="pMrn">Nomor rekam medis *</label><input id="pMrn" placeholder="Contoh: RM-0001"></div>
+              <div class="field"><label for="pDob">Tanggal lahir</label><input id="pDob" type="date"></div>
+              <div class="field"><label for="pGender">Jenis kelamin</label><select id="pGender"><option value="">Pilih</option><option>Perempuan</option><option>Laki-laki</option><option>Lainnya</option></select></div>
+              <div class="field"><label for="pPhone">Nomor telepon (dummy)</label><input id="pPhone" placeholder="08xx-xxxx-xxxx"></div>
+              <div class="field"><label for="pNote">Catatan umum</label><input id="pNote" placeholder="Opsional"></div>
+            </div>
+            <div class="actions">
+              <button class="btn soft" id="cancelPatientBtn" type="button">Batal</button>
+              <button class="btn primary" id="savePatientBtn" type="button">Simpan Pasien</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panelhead">
+            <h3>Daftar pasien</h3>
+            <input class="search" style="max-width:230px" id="patientSearch" placeholder="Cari nama / No. RM">
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Nama</th><th>No. RM</th><th>Tanggal lahir</th><th>Jenis kelamin</th><th>Aksi</th></tr></thead>
+              <tbody id="patientRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="records" class="page hidden">
+        <div class="panel">
+          <div class="panelhead">
+            <div>
+              <h3>Tambah Catatan Rekam Medis</h3>
+              <small class="muted">Gunakan hanya data fiktif untuk demo ini.</small>
+            </div>
+          </div>
+          <div class="formgrid">
+            <div class="field"><label for="rPatient">Pasien *</label><select id="rPatient"></select></div>
+            <div class="field"><label for="rDate">Tanggal pemeriksaan</label><input id="rDate" type="date"></div>
+            <div class="field"><label for="rComplaint">Keluhan utama</label><textarea id="rComplaint" placeholder="Isi contoh keluhan"></textarea></div>
+            <div class="field"><label for="rPlan">Catatan tindakan / edukasi</label><textarea id="rPlan" placeholder="Isi contoh tindakan atau edukasi"></textarea></div>
+            <div class="field"><label for="rNurse">Nama petugas</label><input id="rNurse" placeholder="Nama perawat demo"></div>
+            <div class="field"><label for="rStatus">Status</label><select id="rStatus"><option>Draft</option><option>Ditinjau</option><option>Selesai</option></select></div>
+          </div>
+          <div class="actions"><button class="btn primary" id="saveRecordBtn" type="button">Simpan Catatan</button></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h3>Riwayat catatan</h3></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Pasien</th><th>Keluhan</th><th>Catatan</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="recordRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="consult" class="page hidden">
+        <div class="panel">
+          <div class="panelhead">
+            <div>
+              <h3>Komunikasi Pasien & Perawat</h3>
+              <small class="muted" id="chatSub">Sinkronisasi real-time antarperangkat</small>
+            </div>
+            <span class="tag" id="rtTag">Menghubungkan...</span>
+          </div>
+          <div class="field" style="max-width:350px;margin-bottom:12px">
+            <label for="senderName">Nama tampilan pengirim</label>
+            <input id="senderName" placeholder="Contoh: Ns. Rina / Pasien Budi">
+          </div>
+          <div class="chatbox">
+            <div class="messages" id="messages"><div class="empty">Belum ada pesan. Mulai percakapan.</div></div>
+            <form class="sendrow" id="chatForm">
+              <input id="msgInput" maxlength="500" placeholder="Tulis pesan lalu tekan Kirim..." required>
+              <button class="btn primary" type="submit">Kirim</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule" class="page hidden">
+        <div class="panel">
+          <div class="panelhead"><h3>Tambah Jadwal Kontrol</h3></div>
+          <div class="formgrid">
+            <div class="field"><label for="sPatient">Pasien *</label><select id="sPatient"></select></div>
+            <div class="field"><label for="sDate">Tanggal *</label><input id="sDate" type="date"></div>
+            <div class="field"><label for="sTime">Waktu</label><input id="sTime" type="time"></div>
+            <div class="field"><label for="sPurpose">Keperluan</label><input id="sPurpose" placeholder="Contoh: Kontrol rutin (demo)"></div>
+          </div>
+          <div class="actions"><button class="btn primary" id="saveScheduleBtn" type="button">Simpan Jadwal</button></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h3>Daftar jadwal</h3></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Aksi</th></tr></thead>
+              <tbody id="scheduleRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="page hidden">
+        <div class="panel">
+          <h3>Tentang TemanCare</h3>
+          <p>TemanCare terhubung ke Supabase Auth, PostgreSQL, dan Realtime agar beberapa pengguna dapat mengakses data serta membalas chat secara langsung.</p>
+          <p class="muted">Jika kredensial Supabase belum diisi atau gagal diakses, aplikasi otomatis berjalan pada mode lokal browser sebagai cadangan.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer>TemanCare · Multi-User Demo · Bukan untuk pelayanan klinis nyata</footer>
+  </main>
+</div>
+
+<div class="auth-overlay hidden" id="authModal">
+  <div class="auth-card">
+    <h3>Masuk / Daftar TemanCare</h3>
+    <p>Gunakan akun email agar data pasien, rekam medis, jadwal, dan chat tersimpan bersama di Supabase.</p>
+    <div class="field" style="margin-bottom:10px"><label for="authName">Nama tampilan</label><input id="authName" placeholder="Contoh: Ns. Sari / Pasien Andi"></div>
+    <div class="field" style="margin-bottom:10px"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="nama@contoh.com"></div>
+    <div class="field" style="margin-bottom:12px"><label for="authPassword">Password (min. 6 karakter)</label><input id="authPassword" type="password" placeholder="••••••••"></div>
+    <div class="actions" style="justify-content:space-between">
+      <button class="btn soft" id="closeAuthBtn" type="button">Tutup</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn soft" id="signUpBtn" type="button">Daftar</button>
+        <button class="btn primary" id="signInBtn" type="button">Masuk</button>
+      </div>
+    </div>
   </div>
- </header>
- <div class="content">
-  <section id="dashboard" class="page">
-   <div class="welcome"><div><h1>Selamat datang di TemanCare</h1><p>Sistem demo multi-user untuk pencatatan RME dan komunikasi perawatan pasien.</p></div><div class="symbol">🩺</div></div>
-   <div class="cards">
-    <div class="stat"><span>Total pasien</span><strong id="statPatients">0</strong><small id="subPatients">Sinkronisasi cloud</small></div>
-    <div class="stat"><span>Catatan medis</span><strong id="statRecords">0</strong><small>Rekam medis bersama</small></div>
-    <div class="stat"><span>Jadwal kontrol</span><strong id="statSchedules">0</strong><small>Jadwal terpusat</small></div>
-    <div class="stat"><span>Pesan chat</span><strong id="statMessages">0</strong><small>Realtime aktif</small></div>
-   </div>
-   <div class="panel"><div class="panelhead"><h3>Aktivitas terbaru</h3><button class="btn soft" onclick="go('patients')">Kelola pasien</button></div><div id="recentList" class="muted">Belum ada aktivitas. Tambahkan data pasien untuk memulai demo.</div></div>
-   <div class="notice"><b>Penting:</b> Prototipe publik ini hanya untuk uji coba data fiktif. Penggunaan klinis nyata memerlukan RBAC ketat per baris (RLS), enkripsi, audit log, pencadangan, persetujuan pasien, dan kepatuhan regulasi RME.</div>
-  </section>
+</div>
 
-  <section id="patients" class="page hidden">
-   <div class="panel"><div class="panelhead"><div><h3>Data Pasien</h3><small class="muted">Tersimpan bersama antar-user saat cloud aktif</small></div><button class="btn primary" onclick="showPatientForm()">+ Tambah Pasien</button></div>
-    <div id="patientForm" class="hidden">
-     <div class="formgrid">
-      <div class="field"><label>Nama pasien *</label><input id="pName" placeholder="Contoh: Pasien Demo"></div>
-      <div class="field"><label>Nomor rekam medis *</label><input id="pMrn" placeholder="Contoh: RM-0001"></div>
-      <div class="field"><label>Tanggal lahir</label><input id="pDob" type="date"></div>
-      <div class="field"><label>Jenis kelamin</label><select id="pGender"><option value="">Pilih</option><option>Perempuan</option><option>Laki-laki</option><option>Lainnya</option></select></div>
-      <div class="field"><label>Nomor telepon (dummy)</label><input id="pPhone" placeholder="08xx-xxxx-xxxx"></div>
-      <div class="field"><label>Catatan umum</label><input id="pNote" placeholder="Opsional"></div>
-     </div><div class="actions"><button class="btn soft" onclick="hidePatientForm()">Batal</button><button class="btn primary" onclick="savePatient()">Simpan Pasien</button></div>
-    </div>
-   </div>
-   <div class="panel"><div class="panelhead"><h3>Daftar pasien</h3><input class="search" style="max-width:230px" id="patientSearch" placeholder="Cari nama / No. RM" oninput="renderPatients()"></div><div class="tablewrap"><table><thead><tr><th>Nama</th><th>No. RM</th><th>Tanggal lahir</th><th>Jenis kelamin</th><th>Aksi</th></tr></thead><tbody id="patientRows"></tbody></table></div></div>
-  </section>
+<div class="toast" id="toast"></div>
 
-  <section id="records" class="page hidden">
-   <div class="panel"><div class="panelhead"><div><h3>Tambah Catatan Rekam Medis</h3><small class="muted">Gunakan hanya data fiktif untuk demo ini.</small></div></div>
-    <div class="formgrid">
-     <div class="field"><label>Pasien *</label><select id="rPatient"></select></div>
-     <div class="field"><label>Tanggal pemeriksaan</label><input id="rDate" type="date"></div>
-     <div class="field"><label>Keluhan utama</label><textarea id="rComplaint" placeholder="Isi contoh keluhan"></textarea></div>
-     <div class="field"><label>Catatan tindakan / edukasi</label><textarea id="rPlan" placeholder="Isi contoh tindakan atau edukasi"></textarea></div>
-     <div class="field"><label>Nama petugas</label><input id="rNurse" placeholder="Nama perawat demo"></div>
-     <div class="field"><label>Status</label><select id="rStatus"><option>Draft</option><option>Ditinjau</option><option>Selesai</option></select></div>
-    </div><div class="actions"><button class="btn primary" onclick="saveRecord()">Simpan Catatan</button></div>
-   </div>
-   <div class="panel"><div class="panelhead"><h3>Riwayat catatan</h3></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pasien</th><th>Keluhan</th><th>Catatan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="recordRows"></tbody></table></div></div>
-  </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_CONFIG = {
+  url: 'https://vtpbrwbbefbmwyfmxbay.supabase.co',
+  anonKey: 'sb_publishable_nKqdJXZ-2IE5i5i7X2NLsQ_9Y83eEgo'
+};
 
-  <section id="consult" class="page hidden">
-   <div class="panel">
-    <div class="panelhead">
-     <div><h3>Komunikasi Pasien & Perawat</h3><small class="muted" id="chatSub">Sinkronisasi real-time antarperangkat</small></div>
-     <span class="tag" id="rtTag">Menghubungkan...</span>
-    </div>
-    <div class="field" style="max-width:350px;margin-bottom:12px">
-     <label>Nama tampilan pengirim</label>
-     <input id="senderName" placeholder="Contoh: Ns. Rina / Pasien Budi">
-    </div>
-    <div class="chatbox">
-     <div class="messages" id="messages"><div class="empty">Belum ada pesan. Mulai percakapan.</div></div>
-     <form class="sendrow" onsubmit="sendMessage(event)">
-      <input id="msgInput" maxlength="500" placeholder="Tulis pesan lalu tekan Kirim..." required>
-      <button class="btn primary">Kirim</button>
-     </form>
-    </div>
-   </div>
-  </section>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loadLocal = k => { try { return JSON.parse(localStorage.getItem('tc_' + k) || '[]'); } catch { return []; } };
+const saveLocal = (k, v) => localStorage.setItem('tc_' + k, JSON.stringify(v));
 
-  <section id="schedule" class="page hidden">
-   <div class="panel"><div class="panelhead"><h3>Tambah Jadwal Kontrol</h3></div>
-    <div class="formgrid">
-     <div class="field"><label>Pasien *</label><select id="sPatient"></select></div>
-     <div class="field"><label>Tanggal *</label><input id="sDate" type="date"></div>
-     <div class="field"><label>Waktu</label><input id="sTime" type="time
+let sb = null;
+try {
+  if (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase?.createClient) {
+    sb = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  }
+} catch (err) {
+  console.warn('Supabase init gagal, pakai mode lokal:', err);
+  sb = null;
+}
+
+let patients = [], records = [], schedules = [], messages = [];
+let currentUser = null;
+let rtChannel = null;
+let editingPatientId = null;
+let activeRole = localStorage.getItem('tc_role') || 'Perawat';
+
+const titles = {
+  dashboard: 'Dashboard',
+  patients: 'Data Pasien',
+  records: 'Rekam Medis',
+  consult: 'Komunikasi',
+  schedule: 'Jadwal Kontrol',
+  about: 'Tentang Sistem'
+};
+
+function toast(t) {
+  $('toast').textContent = t;
+  $('toast').style.display = 'block';
+  clearTimeout(window.tt);
+  window.tt = setTimeout(() => { $('toast').style.display = 'none'; }, 2800);
+}
+
+function go(page) {
+  if (!$(page)) return;
+  document.querySelectorAll('.page').forEach(x => x.classList.add('hidden'));
+  $(page).classList.remove('hidden');
+  document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  $('pageTitle').textContent = titles[page] || 'Dashboard';
+  renderAll();
+}
+
+function openAuthModal() { $('authModal').classList.remove('hidden'); }
+function closeAuthModal() { $('authModal').classList.add('hidden'); }
+
+function showPatientForm(p = null) {
+  editingPatientId = p ? p.id : null;
+  $('pName').value = p?.name || '';
+  $('pMrn').value = p?.mrn || '';
+  $('pDob').value = p?.dob || '';
+  $('pGender').value = p?.gender || '';
+  $('pPhone').value = p?.phone || '';
+  $('pNote').value = p?.note || '';
+  $('patientForm').classList.remove('hidden');
+}
+
+function hidePatientForm() {
+  editingPatientId = null;
+  $('patientForm').classList.add('hidden');
+}
+
+function updateProfileUI() {
+  $('sideRole').textContent = 'Peran: ' + activeRole;
+  if (sb && currentUser) {
+    const display = currentUser.user_metadata?.full_name || currentUser.email;
+    $('sideName').textContent = display;
+    $('syncBadge').textContent = 'Cloud: Terhubung';
+    $('authBtn').classList.add('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    if (!$('senderName').value) $('senderName').value = display;
+  } else {
+    $('sideName').textContent = 'Pengguna Lokal';
+    $('syncBadge').textContent = sb ? 'Cloud: Tamu (Anon)' : 'Mode: Lokal';
+    $('authBtn').classList.remove('hidden');
+    $('logoutBtn').classList.add('hidden');
+  }
+}
+
+async function signUpEmail() {
+  if (!sb) return toast('Supabase belum aktif; gunakan mode lokal.');
+  const full_name = $('authName').value.trim();
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+  if (!email || password.length < 6) return toast('Isi email dan password min. 6 karakter.');
+  const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name } } });
+  if (error) return toast('Daftar gagal: ' + error.message);
+  toast('Pendaftaran berhasil. Cek email jika verifikasi aktif.');
+}
+
+async function signInEmail() {
+  if (!sb) return toast('Supabase belum aktif; gunakan mode lokal.');
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+  if (!email || !password) return toast('Isi email dan password.');
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) return toast('Masuk gagal: ' + error.message);
+  closeAuthModal();
+  toast('Berhasil masuk.');
+}
+
+async function signOut() {
+  if (!sb) return;
+  await sb.auth.signOut();
+  currentUser = null;
+  updateProfileUI();
+  toast('Keluar dari akun.');
+}
+
+async function savePatient() {
+  const name = $('pName').value.trim();
+  const mrn = $('pMrn').value.trim();
+  if (!name || !mrn) return toast('Nama pasien dan No. RM wajib diisi.');
+  const payload = {
+    name,
+    mrn,
+    dob: $('pDob').value || null,
+    gender: $('pGender').value || null,
+    phone: $('pPhone').value.trim() || null,
+    note: $('pNote').value.trim() || null,
+    created_by: currentUser?.id || null
+  };
+  if (sb) {
+    const res = editingPatientId
+      ? await sb.from('patients').update(payload).eq('id', editingPatientId).select().single()
+      : await sb.from('patients').insert(payload).select().single();
+    if (res.error) return toast('Gagal simpan pasien: ' + res.error.message);
+  } else {
+    if (editingPatientId) {
+      patients = patients.map(x => x.id === editingPatientId ? { ...x, ...payload } : x);
+    } else {
+      patients.unshift({ id: Date.now(), ...payload, created_at: new Date().toISOString() });
+    }
+    saveLocal('patients', patients);
+  }
+  hidePatientForm();
+  await loadAll();
+  toast('Data pasien tersimpan.');
+}
+
+async function deletePatient(id) {
+  if (sb) {
+    const { error } = await sb.from('patients').delete().eq('id', id);
+    if (error) return toast('Gagal hapus: ' + error.message);
+  } else {
+    patients = patients.filter(x => x.id !== id);
+    saveLocal('patients', patients);
+  }
+  await loadAll();
+  toast('Pasien dihapus.');
+}
+
+async function saveRecord() {
+  const patient_id = Number($('rPatient').value);
+  if (!patient_id) return toast('Pilih pasien terlebih dahulu.');
+  const payload = {
+    patient_id,
+    record_date: $('rDate').value || new Date().toISOString().slice(0, 10),
+    complaint: $('rComplaint').value.trim(),
+    plan: $('rPlan').value.trim(),
+    nurse_name: $('rNurse').value.trim() || activeRole,
+    status: $('rStatus').value,
+    created_by: currentUser?.id || null
+  };
+  if (sb) {
+    const { error } = await sb.from('medical_records').insert(payload);
+    if (error) return toast('Gagal simpan catatan: ' + error.message);
+  } else {
+    records.unshift({ id: Date.now(), ...payload });
+    saveLocal('records', records);
+  }
+  $('rComplaint').value = '';
+  $('rPlan').value = '';
+  await loadAll();
+  toast('Catatan medis tersimpan.');
+}
+
+async function deleteRecord(id) {
+  if (sb) {
+    const { error } = await sb.from('medical_records').delete().eq('id', id);
+    if (error) return toast('Gagal hapus: ' + error.message);
+  } else {
+    records = records.filter(x => x.id !== id);
+    saveLocal('records', records);
+  }
+  await loadAll();
+  toast('Catatan dihapus.');
+}
+
+async function saveSchedule() {
+  const patient_id = Number($('sPatient').value);
+  const schedule_date = $('sDate').value;
+  if (!patient_id || !schedule_date) return toast('Pilih pasien dan tanggal.');
+  const payload = {
+    patient_id,
+    schedule_date,
+    schedule_time: $('sTime').value || null,
+    purpose: $('sPurpose').value.trim() || 'Kontrol rutin',
+    created_by: currentUser?.id || null
+  };
+  if (sb) {
+    const { error } = await sb.from('schedules').insert(payload);
+    if (error) return toast('Gagal simpan jadwal: ' + error.message);
+  } else {
+    schedules.unshift({ id: Date.now(), ...payload });
+    saveLocal('schedules', schedules);
+  }
+  $('sPurpose').value = '';
+  await loadAll();
+  toast('Jadwal tersimpan.');
+}
+
+async function deleteSchedule(id) {
+  if (sb) {
+    const { error } = await sb.from('schedules').delete().eq('id', id);
+    if (error) return toast('Gagal hapus: ' + error.message);
+  } else {
+    schedules = schedules.filter(x => x.id !== id);
+    saveLocal('schedules', schedules);
+  }
+  await loadAll();
+  toast('Jadwal dihapus.');
+}
+
+async function sendMessage(e) {
+  e.preventDefault();
+  const body = $('msgInput').value.trim();
+  if (!body) return;
+  const sender_name = $('senderName').value.trim() || (currentUser?.user_metadata?.full_name || activeRole);
+  const payload = { sender_id: currentUser?.id || null, sender_role: activeRole, sender_name, body };
+  if (sb) {
+    const { error } = await sb.from('messages').insert(payload);
+    if (error) return toast('Gagal kirim pesan: ' + error.message);
+  } else {
+    messages.push({ id: Date.now(), ...payload, created_at: new Date().toISOString() });
+    saveLocal('messages', messages);
+  }
+  $('msgInput').value = '';
+  await loadMessages();
+  renderStats();
+}
+
+function patientName(id) {
+  const p = patients.find(x => Number(x.id) === Number(id));
+  return p ? `${p.name} (${p.mrn})` : 'Pasien #' + id;
+}
+
+function renderPatients() {
+  const q = ($('patientSearch').value || '').toLowerCase();
+  const list = patients.filter(p => !q || (p.name || '').toLowerCase().includes(q) || (p.mrn || '').toLowerCase().includes(q));
+  $('patientRows').innerHTML = list.length ? list.map(p => `
+    <tr>
+      <td>${esc(p.name)}</td><td>${esc(p.mrn)}</td><td>${esc(p.dob || '-')}</td><td>${esc(p.gender || '-')}</td>
+      <td>
+        <button class="btn soft" type="button" data-edit-patient="${p.id}">Edit</button>
+        <button class="btn danger" type="button" data-del-patient="${p.id}">Hapus</button>
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="empty">Belum ada data pasien.</td></tr>';
+  const opts = '<option value="">Pilih pasien</option>' + patients.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.mrn)})</option>`).join('');
+  $('rPatient').innerHTML = opts;
+  $('sPatient').innerHTML = opts;
+}
+
+function renderRecords() {
+  $('recordRows').innerHTML = records.length ? records.map(r => {
+    const cls = r.status === 'Selesai' ? 'tag' : 'tag warn';
+    return `<tr>
+      <td>${esc(r.record_date || '-')}</td><td>${esc(patientName(r.patient_id))}</td>
+      <td>${esc(r.complaint || '-')}</td><td>${esc(r.plan || '-')}</td>
+      <td><span class="${cls}">${esc(r.status || 'Draft')}</span></td>
+      <td><button class="btn danger" type="button" data-del-record="${r.id}">Hapus</button></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" class="empty">Belum ada catatan medis.</td></tr>';
+}
+
+function renderSchedules() {
+  $('scheduleRows').innerHTML = schedules.length ? schedules.map(s => `
+    <tr>
+      <td>${esc(s.schedule_date || '-')}</td><td>${esc(s.schedule_time || '-')}</td>
+      <td>${esc(patientName(s.patient_id))}</td><td>${esc(s.purpose || '-')}</td>
+      <td><button class="btn danger" type="button" data-del-schedule="${s.id}">Hapus</button></td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="empty">Belum ada jadwal kontrol.</td></tr>';
+}
+
+function renderMessages() {
+  $('messages').innerHTML = messages.length ? messages.map(m => {
+    const isMe = currentUser ? m.sender_id === currentUser.id : m.sender_role === activeRole;
+    const t = m.created_at ? new Date(m.created_at).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) : '';
+    return `<div class="bubble ${isMe ? 'me' : ''}">
+      <strong>${esc(m.sender_name || m.sender_role || 'User')}</strong> · <span class="muted">${esc(m.sender_role || '')}</span>
+      <div>${esc(m.body)}</div><small>${esc(t)}</small>
+    </div>`;
+  }).join('') : '<div class="empty">Belum ada pesan. Mulai percakapan.</div>';
+  $('messages').scrollTop = $('messages').scrollHeight;
+}
+
+function renderStats() {
+  $('statPatients').textContent = patients.length;
+  $('statRecords').textContent = records.length;
+  $('statSchedules').textContent = schedules.length;
+  $('statMessages').textContent = messages.length;
+  $('recentList').innerHTML = patients.length
+    ? patients.slice(0, 5).map(p => `<div>• <b>${esc(p.name)}</b> (${esc(p.mrn)})</div>`).join('')
+    : 'Belum ada aktivitas. Tambahkan data pasien untuk memulai demo.';
+}
+
+function renderAll() { renderStats(); renderPatients(); renderRecords(); renderSchedules(); renderMessages(); }
+
+async function loadMessages() {
+  if (sb) {
+    try {
+      const { data, error } = await sb.from('messages').select('*').order('id', { ascending: true }).limit(200);
+      if (!error && data) { messages = data; renderMessages(); return; }
+    } catch (_) {}
+  }
+  messages = loadLocal('messages');
+  renderMessages();
+}
+
+async function loadAll() {
+  if (sb) {
+    try {
+      const [pRes, rRes, sRes, mRes] = await Promise.all([
+        sb.from('patients').select('*').order('id', { ascending: false }),
+        sb.from('medical_records').select('*').order('id', { ascending: false }),
+        sb.from('schedules').select('*').order('schedule_date', { ascending: true }),
+        sb.from('messages').select('*').order('id', { ascending: true }).limit(200)
+      ]);
+      if (!pRes.error && !rRes.error && !sRes.error && !mRes.error) {
+        patients = pRes.data || []; records = rRes.data || []; schedules = sRes.data || []; messages = mRes.data || [];
+        $('subPatients').textContent = 'Sinkronisasi cloud aktif';
+        renderAll(); return;
+      }
+      $('subPatients').textContent = 'Fallback lokal (cek RLS/API)';
+    } catch (_) {
+      $('subPatients').textContent = 'Fallback lokal (offline)';
+    }
+  }
+  patients = loadLocal('patients'); records = loadLocal('records'); schedules = loadLocal('schedules'); messages = loadLocal('messages');
+  renderAll();
+}
+
+function setupRealtime() {
+  if (!sb) { $('rtTag').textContent = 'Mode Lokal'; $('rtTag').classList.add('warn'); return; }
+  try {
+    if (rtChannel) sb.removeChannel(rtChannel);
+    rtChannel = sb.channel('temancare-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, () => { loadMessages(); renderStats(); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'patients' }, () => loadAll())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'medical_records' }, () => loadAll())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'schedules' }, () => loadAll())
+      .subscribe(status => {
+        $('rtTag').textContent = status === 'SUBSCRIBED' ? 'Realtime Aktif' : status;
+        $('rtTag').classList.toggle('warn', status !== 'SUBSCRIBED');
+      });
+  } catch (_) {
+    $('rtTag').textContent = 'Mode Lokal';
+    $('rtTag').classList.add('warn');
+  }
+}
+
+document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+$('roleSelect').value = activeRole;
+$('roleSelect').addEventListener('change', () => {
+  activeRole = $('roleSelect').value;
+  localStorage.setItem('tc_role', activeRole);
+  updateProfileUI();
+  renderMessages();
+  toast('Peran aktif: ' + activeRole);
+});
+$('authBtn').addEventListener('click', openAuthModal);
+$('logoutBtn').addEventListener('click', signOut);
+$('closeAuthBtn').addEventListener('click', closeAuthModal);
+$('signUpBtn').addEventListener('click', signUpEmail);
+$('signInBtn').addEventListener('click', signInEmail);
+$('managePatientsBtn').addEventListener('click', () => go('patients'));
+$('addPatientBtn').addEventListener('click', () => showPatientForm());
+$('cancelPatientBtn').addEventListener('click', hidePatientForm);
+$('savePatientBtn').addEventListener('click', savePatient);
+$('patientSearch').addEventListener('input', renderPatients);
+$('saveRecordBtn').addEventListener('click', saveRecord);
+$('saveScheduleBtn').addEventListener('click', saveSchedule);
+$('chatForm').addEventListener('submit', sendMessage);
+
+document.addEventListener('click', e => {
+  const editId = e.target.closest('[data-edit-patient]')?.dataset.editPatient;
+  if (editId) {
+    const p = patients.find(x => String(x.id) === String(editId));
+    if (p) showPatientForm(p);
+    return;
+  }
+  const delP = e.target.closest('[data-del-patient]')?.dataset.delPatient;
+  if (delP) return deletePatient(Number(delP));
+  const delR = e.target.closest('[data-del-record]')?.dataset.delRecord;
+  if (delR) return deleteRecord(Number(delR));
+  const delS = e.target.closest('[data-del-schedule]')?.dataset.delSchedule;
+  if (delS) return deleteSchedule(Number(delS));
+});
+
+(async function init() {
+  updateProfileUI();
+  renderAll();
+  if (sb) {
+    try {
+      const { data } = await sb.auth.getSession();
+      currentUser = data?.session?.user || null;
+      sb.auth.onAuthStateChange((_ev, session) => { currentUser = session?.user || null; updateProfileUI(); loadAll(); });
+    } catch (e) { console.warn('Auth check gagal:', e); }
+  }
+  updateProfileUI();
+  await loadAll();
+  setupRealtime();
+})();
+</script>
+</body>
+</html>
