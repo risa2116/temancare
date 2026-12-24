@@ -36,14 +36,14 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
  <div class="profile"><strong id="sideName">Memuat...</strong><small id="sideRole">Petugas kesehatan</small><small id="syncBadge">Mode: Lokal</small></div>
  <div class="navlabel">MENU UTAMA</div>
  <nav class="nav">
-  <button class="active" data-page="dashboard">⌂   Dashboard</button>
-  <button data-page="patients">♙   Data Pasien</button>
-  <button data-page="records">▤   Rekam Medis</button>
-  <button data-page="consult">♡   Komunikasi</button>
-  <button data-page="schedule">▦   Jadwal Kontrol</button>
+  <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
+  <button data-page="patients">♙ &nbsp; Data Pasien</button>
+  <button data-page="records">▤ &nbsp; Rekam Medis</button>
+  <button data-page="consult">♡ &nbsp; Komunikasi</button>
+  <button data-page="schedule">▦ &nbsp; Jadwal Kontrol</button>
  </nav>
  <div class="navlabel">LAINNYA</div>
- <nav class="nav"><button data-page="about">ⓘ   Tentang Sistem</button></nav>
+ <nav class="nav"><button data-page="about">ⓘ &nbsp; Tentang Sistem</button></nav>
 </aside>
 <main>
  <header class="top">
@@ -127,97 +127,4 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
     <div class="formgrid">
      <div class="field"><label>Pasien *</label><select id="sPatient"></select></div>
      <div class="field"><label>Tanggal *</label><input id="sDate" type="date"></div>
-     <div class="field"><label>Waktu</label><input id="sTime" type="time"></div>
-     <div class="field"><label>Keperluan</label><input id="sPurpose" placeholder="Contoh: Kontrol rutin (demo)"></div>
-    </div><div class="actions"><button class="btn primary" onclick="saveSchedule()">Simpan Jadwal</button></div>
-   </div>
-   <div class="panel"><div class="panelhead"><h3>Daftar jadwal</h3></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Aksi</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div>
-  </section>
-
-  <section id="about" class="page hidden">
-   <div class="panel">
-    <h3>Tentang TemanCare</h3>
-    <p>TemanCare terhubung ke Supabase Auth, PostgreSQL, dan Realtime agar beberapa pengguna dapat mengakses data serta membalas chat secara langsung.</p>
-    <p class="muted">Jika kredensial Supabase belum diisi, aplikasi otomatis berjalan pada mode lokal browser sebagai cadangan.</p>
-   </div>
-  </section>
- </div>
- <footer>TemanCare · Multi-User Demo · Bukan untuk pelayanan klinis nyata</footer>
-</main></div>
-
-<div class="auth-overlay hidden" id="authModal">
- <div class="auth-card">
-  <h3>Masuk / Daftar TemanCare</h3>
-  <p>Gunakan akun email agar data pasien, rekam medis, jadwal, dan chat tersimpan bersama di Supabase.</p>
-  <div class="field" style="margin-bottom:10px"><label>Nama tampilan</label><input id="authName" placeholder="Contoh: Ns. Sari / Pasien Andi"></div>
-  <div class="field" style="margin-bottom:10px"><label>Email</label><input id="authEmail" type="email" placeholder="nama@contoh.com"></div>
-  <div class="field" style="margin-bottom:12px"><label>Password (min. 6 karakter)</label><input id="authPassword" type="password" placeholder="••••••••"></div>
-  <div class="actions" style="justify-content:space-between">
-   <button class="btn soft" onclick="closeAuthModal()">Tutup</button>
-   <div style="display:flex;gap:8px">
-    <button class="btn soft" onclick="signUpEmail()">Daftar</button>
-    <button class="btn primary" onclick="signInEmail()">Masuk</button>
-   </div>
-  </div>
- </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// GANTI DUA NILAI DI BAWAH INI DENGAN MILIK PROJECT SUPABASE ANDA
-const SUPABASE_CONFIG = {
-  url: 'https://vtpbrwbbefbmwyfmxbay.supabase.co',
-  anonKey: 'sb_publishable_nKqdJXZ-2IE5i5i7X2NLsQ_9Y83eEgo'
-};
-const SUPABASE_URL = SUPABASE_CONFIG.url;
-const SUPABASE_ANON_KEY = SUPABASE_CONFIG.anonKey;
-
-const cloudConfigured = !SUPABASE_URL.includes('YOUR-PROJECT-REF') && !SUPABASE_ANON_KEY.includes('YOUR-SUPABASE-ANON-KEY');
-const sb = cloudConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-const $ = id => document.getElementById(id);
-const loadLocal = k => { try { return JSON.parse(localStorage.getItem('tc_' + k) || '[]'); } catch { return []; } };
-const saveLocal = (k, v) => localStorage.setItem('tc_' + k, JSON.stringify(v));
-
-let patients = [], records = [], schedules = [], messages = [];
-let currentUser = null;
-let rtChannel = null;
-let activeRole = localStorage.getItem('tc_role') || 'Perawat';
-
-const titles = { dashboard:'Dashboard', patients:'Data Pasien', records:'Rekam Medis', consult:'Komunikasi', schedule:'Jadwal Kontrol', about:'Tentang Sistem' };
-
-function toast(t) {
-  $('toast').textContent = t;
-  $('toast').style.display = 'block';
-  clearTimeout(window.tt);
-  window.tt = setTimeout(() => { $('toast').style.display = 'none'; }, 2800);
-}
-
-function go(page) {
-  document.querySelectorAll('.page').forEach(x => x.classList.add('hidden'));
-  $(page).classList.remove('hidden');
-  document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  $('pageTitle').textContent = titles[page];
-  renderAll();
-}
-
-document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
-
-$('roleSelect').value = activeRole;
-$('roleSelect').addEventListener('change', () => {
-  activeRole = $('roleSelect').value;
-  localStorage.setItem('tc_role', activeRole);
-  updateProfileUI();
-  renderMessages();
-  toast('Peran aktif: ' + activeRole);
-});
-
-function updateProfileUI() {
-  $('sideRole').textContent = 'Peran: ' + activeRole;
-  if (cloudConfigured && currentUser) {
-    const display = currentUser.user_metadata?.full_name || currentUser.email;
-    $('sideName').textContent = display;
-    $('syncBadge').textContent = 'Cloud: Terhubung';
-    $('authBtn').classList.add('hidden');$('logoutBtn').classList.
+     <div class="field"><label>Waktu</label><input id="sTime" type="time
