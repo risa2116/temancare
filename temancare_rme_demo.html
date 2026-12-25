@@ -275,7 +275,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead">
             <div>
               <h3>Komunikasi Pasien &amp; Perawat</h3>
-              <small class="muted" id="chatSubHint">Anda masuk sebagai <b>Pasien</b> — Anda dapat mengirim dan membalas pesan.</small>
+              <small class="muted" id="chatSubHint">Anda masuk sebagai <b>Pasien</b> — Anda hanya melihat pesan Anda sendiri dan balasan resmi TemanCare.</small>
             </div>
             <span class="tag" id="rtTag">Menghubungkan...</span>
           </div>
@@ -313,7 +313,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
               <form class="send-area" id="chatForm">
                 <div class="sender-mini">
                   <small>Mengirim sebagai:</small>
-                  <input id="senderName" placeholder="Nama Anda (Pasien)">
+                  <input id="senderName" placeholder="Nama / ID Pasien Anda">
                 </div>
                 <div class="sendrow">
                   <input id="msgInput" maxlength="500" placeholder="Tulis pesan di sini..." required>
@@ -436,8 +436,18 @@ let editingPatientId = null;
 let editingRecordId = null;
 let replyToId = null;
 let activeRoom = localStorage.getItem('tc_room') || 'Umum';
+let guestPatientName = (localStorage.getItem('tc_guest_patient') || '').trim();
 
 const isOfficialAdmin = () => isAdminSession;
+const normName = s => String(s || '').trim().toLowerCase();
+const currentGuestName = () => {
+  const fromInput = ($('senderName')?.value || '').trim();
+  if (fromInput && normName(fromInput) !== normName(OFFICIAL_NAME)) return fromInput;
+  if (guestPatientName) return guestPatientName;
+  if (currentUser?.user_metadata?.full_name) return currentUser.user_metadata.full_name;
+  if (currentUser?.email) return currentUser.email.split('@')[0];
+  return '';
+};
 
 const parseRoomBody = raw => {
   const txt = String(raw ?? '');
@@ -566,10 +576,10 @@ function updateProfileUI() {
     $('authBtn').classList.remove('hidden');
     $('logoutBtn').classList.add('hidden');
     if ($('senderName').value === OFFICIAL_NAME || !$('senderName').value.trim()) {
-      $('senderName').value = activeRoom && activeRoom !== 'Umum' ? activeRoom : 'Pasien';
+      $('senderName').value = guestPatientName || '';
     }
     $('senderName').readOnly = false;
-    $('chatSubHint').innerHTML = 'Anda masuk sebagai <b>Pasien</b> • Anda dapat mengirim dan membalas pesan.';
+    $('chatSubHint').innerHTML = 'Anda masuk sebagai <b>Pasien</b> • Privasi aktif: hanya menampilkan pesan Anda sendiri &amp; balasan resmi TemanCare.';
   }
 
   $('syncBadge').textContent = sb ? 'Cloud: Terhubung' : 'Mode: Lokal';
@@ -827,14 +837,27 @@ async function sendMessage(e) {
   if (!rawInput) return;
 
   const admin = isOfficialAdmin();
-  const sender_name = admin
-    ? OFFICIAL_NAME
-    : ($('senderName').value.trim() || 'Pasien');
+  const typedGuest = ($('senderName').value || '').trim();
+  if (!admin && (!typedGuest || normName(typedGuest) === normName(OFFICIAL_NAME))) {
+    $('senderName').focus();
+    return toast('Isi nama/ID pasien Anda terlebih dahulu agar pesan pribadi tidak tercampur dengan pasien lain.');
+  }
+  if (!admin) {
+    guestPatientName = typedGuest;
+    localStorage.setItem('tc_guest_patient', guestPatientName);
+  }
+  const sender_name = admin ? OFFICIAL_NAME : typedGuest;
   const sender_role = admin ? OFFICIAL_NAME : 'Pasien';
+
+  const targetRoom = admin ? activeRoom : sender_name;
+  if (!admin) {
+    activeRoom = targetRoom;
+    localStorage.setItem('tc_room', activeRoom);
+  }
 
   const ref = replyToId ? messages.find(x => String(x.id) === String(replyToId)) : null;
   const bodyWithReply = ref ? `↳ @${ref.sender_name || ref.sender_role}: ${rawInput}` : rawInput;
-  const finalBody = `[Ruang: ${activeRoom}] ${bodyWithReply}`;
+  const finalBody = `[Ruang: ${targetRoom}] ${bodyWithReply}`;
   const payload = { sender_id: currentUser?.id || null, sender_role, sender_name, body: finalBody };
 
   if (sb) {
@@ -911,8 +934,42 @@ function patientName(id) {
   return p ? `${p.name} (${p.mrn})` : 'Pasien #' + id;
 }
 
+function isMessageVisibleToGuest(m, guestKey) {
+  if (!guestKey) return false;
+  const parsed = parseRoomBody(m.body);
+  const roomKey = normName(parsed.room);
+  const senderKey = normName(m.sender_name);
+  const isOfficialMsg = senderKey === normName(OFFICIAL_NAME) || normName(m.sender_role) === normName(OFFICIAL_NAME);
+  if (senderKey === guestKey) return true;
+  if (isOfficialMsg && (roomKey === guestKey || parsed.text.includes('@' + guestKey) || normName(parsed.text).includes('@' + guestKey))) {
+    return true;
+  }
+  return false;
+}
+
 function renderRoomList() {
   const admin = isOfficialAdmin();
+  const guestKey = normName(currentGuestName());
+
+  if (!admin) {
+    const label = guestPatientName || 'Chat Pribadi Pasien';
+    $('roomCount').textContent = '1 ruang';
+    $('roomList').innerHTML = `<div class="room-item-wrap active">
+      <button type="button" class="room-item" data-select-room="${esc(label)}">
+        <div class="avatar">${esc(initials(label))}</div>
+        <div class="room-meta">
+          <strong>${esc(label)}</strong>
+          <small>Hanya percakapan Anda</small>
+        </div>
+      </button>
+    </div>`;
+    $('activeRoomAvatar').textContent = initials(label);
+    $('activeRoomTitle').textContent = guestPatientName ? `Pasien: ${guestPatientName}` : 'Chat Pribadi Pasien';
+    $('activeRoomSub').textContent = 'Pesan pasien lain disembunyikan';
+    $('activeRoomBadge').textContent = 'Privat';
+    return;
+  }
+
   const roomSet = new Set(['Umum']);
   patients.forEach(p => { if (p.name) roomSet.add(p.name); });
   messages.forEach(m => {
@@ -935,9 +992,7 @@ function renderRoomList() {
     const msgs = messages.filter(m => parseRoomBody(m.body).room === r);
     const last = msgs.length ? parseRoomBody(msgs[msgs.length - 1].body).text : 'Belum ada pesan';
     const isAct = r === activeRoom;
-    const delBtn = admin
-      ? `<button type="button" class="room-del-btn" data-del-room="${esc(r)}" title="Hapus ruang ${esc(r)}" aria-label="Hapus ruang ${esc(r)}">×</button>`
-      : '';
+    const delBtn = `<button type="button" class="room-del-btn" data-del-room="${esc(r)}" title="Hapus ruang ${esc(r)}" aria-label="Hapus ruang ${esc(r)}">×</button>`;
     return `<div class="room-item-wrap ${isAct ? 'active' : ''}">
       <button type="button" class="room-item" data-select-room="${esc(r)}">
         <div class="avatar">${esc(initials(r))}</div>
@@ -1028,8 +1083,11 @@ function renderSchedules() {
 function renderMessages() {
   renderRoomList();
   const admin = isOfficialAdmin();
-  const myName = ($('senderName').value || '').trim().toLowerCase();
-  const filtered = messages.filter(m => parseRoomBody(m.body).room === activeRoom);
+  const guestRaw = currentGuestName();
+  const guestKey = normName(guestRaw);
+  const filtered = admin
+    ? messages.filter(m => parseRoomBody(m.body).room === activeRoom)
+    : messages.filter(m => isMessageVisibleToGuest(m, guestKey));
 
   $('messages').innerHTML = filtered.length ? filtered.map(m => {
     const parsed = parseRoomBody(m.body);
@@ -1074,7 +1132,11 @@ function renderMessages() {
         </div>
       </div>
     </div>`;
-  }).join('') : `<div class="empty">Belum ada pesan di ruang "${esc(activeRoom)}". Mulai tanya jawab.</div>`;
+  }).join('') : (admin
+    ? `<div class="empty">Belum ada pesan di ruang "${esc(activeRoom)}". Mulai tanya jawab.</div>`
+    : `<div class="empty">${guestKey
+        ? `Belum ada pesan untuk <b>${esc(guestRaw)}</b>. Kirim pesan di bawah untuk memulai chat pribadi.`
+        : `Masukkan <b>Nama / ID Pasien Anda</b> di kolom bawah untuk melihat dan mengirim pesan Anda sendiri.`}</div>`);
   $('messages').scrollTop = $('messages').scrollHeight;
 }
 
@@ -1160,6 +1222,15 @@ $('cancelRecordBtn').addEventListener('click', resetRecordForm);
 $('cancelEditRecordBannerBtn').addEventListener('click', resetRecordForm);
 $('saveScheduleBtn').addEventListener('click', saveSchedule);
 $('cancelReplyBtn').addEventListener('click', clearReply);
+$('senderName').addEventListener('input', () => {
+  if (isOfficialAdmin()) return;
+  guestPatientName = ($('senderName').value || '').trim();
+  if (normName(guestPatientName) !== normName(OFFICIAL_NAME)) {
+    localStorage.setItem('tc_guest_patient', guestPatientName);
+  }
+  renderRoomList();
+  renderMessages();
+});
 $('chatForm').addEventListener('submit', sendMessage);
 
 document.addEventListener('change', e => {
