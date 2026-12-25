@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <title>TemanCare | RME</title>
 <style>
-:root{--pink:#e79ab4;--deep:#bd6486;--pale:#fff3f7;--bg:#fff9fb;--ink:#493740;--muted:#8c7881;--line:#f0dce4;--white:#fff;--green:#4d9878}
+:root{--pink:#e79ab4;--deep:#bd6486;--pale:#fff3f7;--bg:#fff9fb;--ink:#493740;--muted:#8c7881;--line:#f0dce4;--white:#fff;--green:#4d9878;--bubble-in:#f4f4f6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,Segoe UI,sans-serif}
 button,input,select,textarea{font:inherit}
@@ -41,14 +41,15 @@ main{min-width:0}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
 .panelhead h3{margin:0;font-size:16px}
 .muted{color:var(--muted)}
-.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;transition:.15s}
+.btn:hover{filter:brightness(.97)}
 .primary{background:var(--deep);color:#fff}
 .soft{background:var(--pale);color:var(--deep);border:1px solid var(--line)}
 .danger{background:#fff0f0;color:#b64b58}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #f4e9ed;font-size:13px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #f4e9ed;font-size:13px;vertical-align:top}
 th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-td button{margin-right:4px}
+td button{margin-right:4px;margin-bottom:4px;padding:6px 10px;font-size:12px}
 .tag{display:inline-block;border-radius:20px;background:#eaf6f0;color:#428666;padding:5px 9px;font-size:11px;font-weight:700}
 .tag.warn{background:#fff3d9;color:#8a6318}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -58,13 +59,53 @@ td button{margin-right:4px}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink)}
 .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}
 .hidden{display:none!important}
-.chatbox{border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.messages{height:300px;overflow:auto;padding:15px;background:#fffafd;display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:78%;padding:10px 13px;border-radius:13px;background:#f8edf1;line-height:1.45}
-.bubble.me{align-self:flex-end;background:#f5c9d9}
-.bubble small{display:block;font-size:10px;color:#8a727c;margin-top:4px;text-align:right}
-.sendrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.sendrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px}
+.editing-banner{background:#fff3d9;border:1px solid #f1d9a2;color:#7a5612;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* Split Chat Layout */
+.chat-layout{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;min-height:520px}
+.chat-sidebar{border-right:1px solid var(--line);background:#fffcfe;display:flex;flex-direction:column}
+.chat-sidebar-head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.room-list{flex:1;overflow:auto}
+.room-item{width:100%;border:0;background:transparent;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f7edf1;color:var(--ink);transition:.15s}
+.room-item:hover{background:#fff6fa}
+.room-item.active{background:var(--pale);border-left:4px solid var(--deep);padding-left:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#e9e3e8;color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.avatar.nurse{background:#f7dbe5;color:var(--deep)}
+.room-meta{min-width:0;flex:1}
+.room-meta strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-meta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.online-dot{font-size:10px;color:var(--green);font-weight:700}
+
+.chat-main{display:flex;flex-direction:column;min-width:0;background:#fff}
+.chat-header{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff}
+.chat-header-info{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-header-info strong{display:block;font-size:14px}
+.chat-header-info small{color:var(--muted);font-size:11px}
+.room-badge{border:1px solid var(--line);background:var(--pale);color:var(--deep);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap}
+.messages{flex:1;height:360px;overflow:auto;padding:18px;background:#fffafd;display:flex;flex-direction:column;gap:12px}
+.msg-row{display:flex;align-items:flex-end;gap:8px;max-width:85%}
+.msg-row.me{align-self:flex-end;flex-direction:row-reverse}
+.msg-row.other{align-self:flex-start}
+.msg-content{display:flex;flex-direction:column;gap:3px;min-width:0}
+.msg-sender{font-size:11px;color:var(--muted);font-weight:600;padding:0 4px}
+.msg-row.me .msg-sender{text-align:right}
+.bubble{padding:11px 14px;border-radius:14px;background:var(--bubble-in);border:1px solid #e9e4e7;line-height:1.45;font-size:13.5px;word-wrap:break-word}
+.msg-row.me .bubble{background:#f8dce6;border-color:#efc2d2;border-bottom-right-radius:4px}
+.msg-row.other .bubble{border-bottom-left-radius:4px}
+.msg-quote{font-size:11px;background:rgba(255,255,255,.65);border-left:3px solid var(--deep);padding:4px 8px;border-radius:4px;margin-bottom:6px;color:#6e5660}
+.msg-foot{display:flex;align-items:center;gap:8px;font-size:10px;color:#937e87;padding:0 4px}
+.msg-row.me .msg-foot{justify-content:flex-end}
+.msg-actions{display:inline-flex;gap:4px}
+.msg-actions button{border:0;background:transparent;color:var(--deep);font-size:10.5px;font-weight:700;padding:2px 5px;border-radius:5px}
+.msg-actions button:hover{background:var(--pale)}
+.msg-actions button.del{color:#b64b58}
+.reply-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:var(--pale);border-top:1px solid var(--line);font-size:12px;color:var(--deep)}
+.send-area{border-top:1px solid var(--line);padding:12px 14px;background:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sender-mini{display:flex;flex-direction:column;min-width:155px;max-width:190px}
+.sender-mini small{font-size:10px;color:var(--muted);margin-bottom:2px}
+.sender-mini input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;background:#fff9fb;color:var(--ink);font-weight:600}
+.sendrow{display:flex;gap:8px;flex:1;min-width:200px}
+.sendrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .empty{text-align:center;padding:30px;color:var(--muted)}
 .notice{background:#fff8e8;border:1px solid #f1e1b9;color:#76613c;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:12px;margin-top:16px}
 .auth-overlay{position:fixed;inset:0;background:rgba(73,55,64,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
@@ -73,8 +114,22 @@ td button{margin-right:4px}
 .auth-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#493740;color:#fff;padding:11px 16px;border-radius:10px;display:none;z-index:30}
 footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
-@media(max-width:850px){.app{grid-template-columns:1fr}aside{padding:12px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:0 5px 10px}.profile{display:none}.nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:18px}.top{padding:0 18px;height:auto;min-height:70px;padding-top:10px;padding-bottom:10px}}
-@media(max-width:500px){.cards{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.welcome{padding:18px}.welcome h1{font-size:20px}.welcome .symbol{font-size:35px}.formgrid{grid-template-columns:1fr}table{min-width:570px}.tablewrap{overflow:auto}.top h2{font-size:14px}}
+@media(max-width:850px){
+  .app{grid-template-columns:1fr}
+  aside{padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{padding:0 5px 10px}.profile{display:none}
+  .nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto}
+  .cards{grid-template-columns:repeat(2,1fr)}.content{padding:18px}
+  .top{padding:0 18px;height:auto;min-height:70px;padding-top:10px;padding-bottom:10px}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-sidebar{border-right:0;border-bottom:1px solid var(--line);max-height:170px}
+}
+@media(max-width:500px){
+  .cards{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:20px}
+  .welcome{padding:18px}.welcome h1{font-size:20px}.welcome .symbol{font-size:35px}
+  .formgrid{grid-template-columns:1fr}table{min-width:600px}.tablewrap{overflow:auto}.top h2{font-size:14px}
+  .sender-mini{max-width:none;width:100%}
+}
 </style>
 </head>
 <body>
@@ -179,22 +234,29 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
       </section>
 
       <section id="records" class="page hidden">
-        <div class="panel">
+        <div class="panel" id="recordFormPanel">
           <div class="panelhead">
             <div>
-              <h3>Tambah Catatan Rekam Medis</h3>
-              <small class="muted">Gunakan hanya data fiktif untuk demo ini.</small>
+              <h3 id="recordFormTitle">Tambah Catatan Rekam Medis</h3>
+              <small class="muted">Catatan dengan status Draft / Ditinjau dapat diedit kembali sebelum Selesai.</small>
             </div>
+          </div>
+          <div id="editingRecordBanner" class="editing-banner hidden">
+            <span id="editingRecordText">Sedang mengedit catatan...</span>
+            <button class="btn soft" type="button" id="cancelEditRecordBannerBtn" style="padding:4px 10px;font-size:11px">Batal Edit</button>
           </div>
           <div class="formgrid">
             <div class="field"><label for="rPatient">Pasien *</label><select id="rPatient"></select></div>
             <div class="field"><label for="rDate">Tanggal pemeriksaan</label><input id="rDate" type="date"></div>
             <div class="field"><label for="rComplaint">Keluhan utama</label><textarea id="rComplaint" placeholder="Isi contoh keluhan"></textarea></div>
             <div class="field"><label for="rPlan">Catatan tindakan / edukasi</label><textarea id="rPlan" placeholder="Isi contoh tindakan atau edukasi"></textarea></div>
-            <div class="field"><label for="rNurse">Nama petugas</label><input id="rNurse" placeholder="Nama perawat demo"></div>
+            <div class="field"><label for="rNurse">Nama petugas</label><input id="rNurse" placeholder="Contoh: Ns. Rina"></div>
             <div class="field"><label for="rStatus">Status</label><select id="rStatus"><option>Draft</option><option>Ditinjau</option><option>Selesai</option></select></div>
           </div>
-          <div class="actions"><button class="btn primary" id="saveRecordBtn" type="button">Simpan Catatan</button></div>
+          <div class="actions">
+            <button class="btn soft hidden" id="cancelRecordBtn" type="button">Batal</button>
+            <button class="btn primary" id="saveRecordBtn" type="button">Simpan Catatan</button>
+          </div>
         </div>
         <div class="panel">
           <div class="panelhead"><h3>Riwayat catatan</h3></div>
@@ -211,21 +273,53 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
         <div class="panel">
           <div class="panelhead">
             <div>
-              <h3>Komunikasi Pasien & Perawat</h3>
-              <small class="muted" id="chatSub">Sinkronisasi real-time antarperangkat</small>
+              <h3>Komunikasi Pasien &amp; Perawat</h3>
+              <small class="muted">Sinkronisasi real-time antarperangkat • Klik <b>Balas</b> pada pesan pasien untuk membalas</small>
             </div>
             <span class="tag" id="rtTag">Menghubungkan...</span>
           </div>
-          <div class="field" style="max-width:350px;margin-bottom:12px">
-            <label for="senderName">Nama tampilan pengirim</label>
-            <input id="senderName" placeholder="Contoh: Ns. Rina / Pasien Budi">
-          </div>
-          <div class="chatbox">
-            <div class="messages" id="messages"><div class="empty">Belum ada pesan. Mulai percakapan.</div></div>
-            <form class="sendrow" id="chatForm">
-              <input id="msgInput" maxlength="500" placeholder="Tulis pesan lalu tekan Kirim..." required>
-              <button class="btn primary" type="submit">Kirim</button>
-            </form>
+
+          <div class="chat-layout">
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-head">
+                <span>Active Chat</span>
+                <small class="muted" id="roomCount">0 ruang</small>
+              </div>
+              <div class="room-list" id="roomList"></div>
+            </div>
+
+            <div class="chat-main">
+              <div class="chat-header">
+                <div class="chat-header-info">
+                  <div class="avatar" id="activeRoomAvatar">U</div>
+                  <div>
+                    <strong id="activeRoomTitle">Ruang Umum</strong>
+                    <small id="activeRoomSub">Diskusi umum &amp; tanya jawab pasien</small>
+                  </div>
+                </div>
+                <span class="room-badge" id="activeRoomBadge">Demo Chat</span>
+              </div>
+
+              <div class="messages" id="messages">
+                <div class="empty">Belum ada pesan. Mulai percakapan.</div>
+              </div>
+
+              <div class="reply-bar hidden" id="replyBar">
+                <span id="replyText">Membalas...</span>
+                <button class="btn soft" type="button" id="cancelReplyBtn" style="padding:3px 8px;font-size:11px">Batal</button>
+              </div>
+
+              <form class="send-area" id="chatForm">
+                <div class="sender-mini">
+                  <small>Mengirim sebagai:</small>
+                  <input id="senderName" placeholder="Contoh: Ns. Rina / Pasien Budi">
+                </div>
+                <div class="sendrow">
+                  <input id="msgInput" maxlength="500" placeholder="Tulis pesan di sini..." required>
+                  <button class="btn primary" type="submit">Kirim</button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -269,7 +363,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
   <div class="auth-card">
     <h3>Masuk / Daftar TemanCare</h3>
     <p>Gunakan akun email agar data pasien, rekam medis, jadwal, dan chat tersimpan bersama di Supabase.</p>
-    <div class="field" style="margin-bottom:10px"><label for="authName">Nama tampilan</label><input id="authName" placeholder="Contoh: Ns. Sari / Pasien Andi"></div>
+    <div class="field" style="margin-bottom:10px"><label for="authName">Nama tampilan</label><input id="authName" placeholder="Contoh: TemanCare"></div>
     <div class="field" style="margin-bottom:10px"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="nama@contoh.com"></div>
     <div class="field" style="margin-bottom:12px"><label for="authPassword">Password (min. 6 karakter)</label><input id="authPassword" type="password" placeholder="••••••••"></div>
     <div class="actions" style="justify-content:space-between">
@@ -291,10 +385,15 @@ const SUPABASE_CONFIG = {
   anonKey: 'sb_publishable_nKqdJXZ-2IE5i5i7X2NLsQ_9Y83eEgo'
 };
 
+const OFFICIAL_NAME = 'TemanCare';
+const OFFICIAL_EMAIL = 'temancare@gmail.com';
+const ROOM_PREFIX_RE = /^\[Ruang:\s*([^\]]+)\]\s*/i;
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loadLocal = k => { try { return JSON.parse(localStorage.getItem('tc_' + k) || '[]'); } catch { return []; } };
 const saveLocal = (k, v) => localStorage.setItem('tc_' + k, JSON.stringify(v));
+const initials = name => (String(name || 'U').trim().split(/\s+/).slice(0,2).map(w => w[0]?.toUpperCase() || '').join('') || 'U');
 
 let sb = null;
 try {
@@ -310,7 +409,24 @@ let patients = [], records = [], schedules = [], messages = [];
 let currentUser = null;
 let rtChannel = null;
 let editingPatientId = null;
+let editingRecordId = null;
+let replyToId = null;
 let activeRole = localStorage.getItem('tc_role') || 'Perawat';
+let activeRoom = localStorage.getItem('tc_room') || 'Umum';
+
+const isOfficialUser = () => {
+  if (!currentUser) return false;
+  const email = (currentUser.email || '').trim().toLowerCase();
+  const metaName = (currentUser.user_metadata?.full_name || '').trim().toLowerCase();
+  return email === OFFICIAL_EMAIL || metaName === OFFICIAL_NAME.toLowerCase();
+};
+
+const parseRoomBody = raw => {
+  const txt = String(raw ?? '');
+  const m = txt.match(ROOM_PREFIX_RE);
+  if (m) return { room: m[1].trim() || 'Umum', text: txt.replace(ROOM_PREFIX_RE, '') };
+  return { room: 'Umum', text: txt };
+};
 
 const titles = {
   dashboard: 'Dashboard',
@@ -325,7 +441,7 @@ function toast(t) {
   $('toast').textContent = t;
   $('toast').style.display = 'block';
   clearTimeout(window.tt);
-  window.tt = setTimeout(() => { $('toast').style.display = 'none'; }, 2800);
+  window.tt = setTimeout(() => { $('toast').style.display = 'none'; }, 3200);
 }
 
 function go(page) {
@@ -356,20 +472,86 @@ function hidePatientForm() {
   $('patientForm').classList.add('hidden');
 }
 
+function startEditRecord(r) {
+  editingRecordId = r.id;
+  $('rPatient').value = String(r.patient_id || '');
+  $('rDate').value = r.record_date || '';
+  $('rComplaint').value = r.complaint || '';
+  $('rPlan').value = r.plan || '';
+  $('rNurse').value = r.nurse_name || '';
+  $('rStatus').value = r.status || 'Draft';
+  $('recordFormTitle').textContent = 'Edit Catatan Rekam Medis';
+  $('saveRecordBtn').textContent = 'Simpan Perubahan';
+  $('cancelRecordBtn').classList.remove('hidden');
+  $('editingRecordText').textContent = `Mengedit catatan ${patientName(r.patient_id)} (${r.record_date || '-'}) — status: ${r.status || 'Draft'}`;
+  $('editingRecordBanner').classList.remove('hidden');
+  $('recordFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetRecordForm() {
+  editingRecordId = null;
+  $('rComplaint').value = '';
+  $('rPlan').value = '';
+  $('rStatus').value = 'Draft';
+  $('recordFormTitle').textContent = 'Tambah Catatan Rekam Medis';
+  $('saveRecordBtn').textContent = 'Simpan Catatan';
+  $('cancelRecordBtn').classList.add('hidden');
+  $('editingRecordBanner').classList.add('hidden');
+}
+
+function clearReply() {
+  replyToId = null;
+  $('replyBar').classList.add('hidden');
+  $('msgInput').placeholder = 'Tulis pesan di sini...';
+}
+
 function updateProfileUI() {
-  $('sideRole').textContent = 'Peran: ' + activeRole;
+  const official = isOfficialUser();
+  $('sideRole').textContent = official ? 'Akun Resmi · ' + activeRole : 'Peran: ' + activeRole;
   if (sb && currentUser) {
-    const display = currentUser.user_metadata?.full_name || currentUser.email;
+    const display = official ? OFFICIAL_NAME : (currentUser.user_metadata?.full_name || currentUser.email);
     $('sideName').textContent = display;
     $('syncBadge').textContent = 'Cloud: Terhubung';
     $('authBtn').classList.add('hidden');
     $('logoutBtn').classList.remove('hidden');
-    if (!$('senderName').value) $('senderName').value = display;
+    $('senderName').value = display;
+    $('senderName').readOnly = official;
   } else {
     $('sideName').textContent = 'Pengguna Lokal';
     $('syncBadge').textContent = sb ? 'Cloud: Tamu (Anon)' : 'Mode: Lokal';
     $('authBtn').classList.remove('hidden');
     $('logoutBtn').classList.add('hidden');
+    if (!$('senderName').value.trim()) {
+      $('senderName').value = activeRole === 'Perawat' ? 'Ns. Rina (Perawat)' : activeRole;
+    }
+    $('senderName').readOnly = false;
+  }
+}
+
+function seedDemoIfEmpty() {
+  if (!patients.length) {
+    patients = [
+      { id: 101, name: 'Risa Rahayu', mrn: 'RM-001', dob: '1998-05-12', gender: 'Perempuan', phone: '0812-0000-0001', note: 'Pasien demo' }
+    ];
+    saveLocal('patients', patients);
+  }
+  if (!records.length) {
+    records = [
+      { id: 201, patient_id: 101, record_date: '2026-12-24', complaint: 'Sakit kepala', plan: 'Paracetamol', nurse_name: 'Ns. Rina', status: 'Selesai' },
+      { id: 202, patient_id: 101, record_date: '2026-12-02', complaint: 'demam', plan: 'diberi paracetamol', nurse_name: 'Ns. Rina', status: 'Ditinjau' }
+    ];
+    saveLocal('records', records);
+  }
+  if (!messages.length) {
+    const now = Date.now();
+    messages = [
+      { id: 301, sender_role: 'Perawat', sender_name: 'Ns. Rina (Perawat)', body: '[Ruang: Risa Rahayu] Halo, selamat pagi Bu Risa. Ada yang bisa saya bantu terkait keluhan demamnya?', created_at: new Date(now - 6*60*1000).toISOString() },
+      { id: 302, sender_role: 'Pasien', sender_name: 'Risa Rahayu', body: '[Ruang: Risa Rahayu] Selamat pagi suster. Saya masih merasa pusing dan demam sejak semalam setelah minum paracetamol.', created_at: new Date(now - 4*60*1000).toISOString() },
+      { id: 303, sender_role: 'Perawat', sender_name: 'Ns. Rina (Perawat)', body: '[Ruang: Risa Rahayu] ↳ @Risa Rahayu: Baik Bu Risa, mohon istirahat dulu dan perbanyak minum air putih ya. Saya catat di rekam medis dan sampaikan ke dokter jaga.', created_at: new Date(now - 2*60*1000).toISOString() },
+      { id: 304, sender_role: 'Pasien', sender_name: 'Risa Rahayu', body: '[Ruang: Risa Rahayu] Baik suster, terima kasih banyak.', created_at: new Date(now - 1*60*1000).toISOString() }
+    ];
+    saveLocal('messages', messages);
+    activeRoom = 'Risa Rahayu';
   }
 }
 
@@ -389,9 +571,18 @@ async function signInEmail() {
   const email = $('authEmail').value.trim();
   const password = $('authPassword').value;
   if (!email || !password) return toast('Isi email dan password.');
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) return toast('Masuk gagal: ' + error.message);
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    const msg = error.message || '';
+    if (msg.toLowerCase().includes('email not confirmed')) {
+      return toast('Email belum terkonfirmasi. Matikan Confirm email di Supabase Auth → Providers → Email atau konfirmasi user di dashboard Supabase.');
+    }
+    return toast('Masuk gagal: ' + msg);
+  }
+  currentUser = data?.user || null;
   closeAuthModal();
+  updateProfileUI();
+  await loadAll();
   toast('Berhasil masuk.');
 }
 
@@ -400,6 +591,7 @@ async function signOut() {
   await sb.auth.signOut();
   currentUser = null;
   updateProfileUI();
+  renderMessages();
   toast('Keluar dari akun.');
 }
 
@@ -423,7 +615,7 @@ async function savePatient() {
     if (res.error) return toast('Gagal simpan pasien: ' + res.error.message);
   } else {
     if (editingPatientId) {
-      patients = patients.map(x => x.id === editingPatientId ? { ...x, ...payload } : x);
+      patients = patients.map(x => String(x.id) === String(editingPatientId) ? { ...x, ...payload } : x);
     } else {
       patients.unshift({ id: Date.now(), ...payload, created_at: new Date().toISOString() });
     }
@@ -439,7 +631,7 @@ async function deletePatient(id) {
     const { error } = await sb.from('patients').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
   } else {
-    patients = patients.filter(x => x.id !== id);
+    patients = patients.filter(x => String(x.id) !== String(id));
     saveLocal('patients', patients);
   }
   await loadAll();
@@ -459,16 +651,22 @@ async function saveRecord() {
     created_by: currentUser?.id || null
   };
   if (sb) {
-    const { error } = await sb.from('medical_records').insert(payload);
-    if (error) return toast('Gagal simpan catatan: ' + error.message);
+    const res = editingRecordId
+      ? await sb.from('medical_records').update(payload).eq('id', editingRecordId).select().single()
+      : await sb.from('medical_records').insert(payload).select().single();
+    if (res.error) return toast('Gagal simpan catatan: ' + res.error.message);
   } else {
-    records.unshift({ id: Date.now(), ...payload });
+    if (editingRecordId) {
+      records = records.map(x => String(x.id) === String(editingRecordId) ? { ...x, ...payload } : x);
+    } else {
+      records.unshift({ id: Date.now(), ...payload });
+    }
     saveLocal('records', records);
   }
-  $('rComplaint').value = '';
-  $('rPlan').value = '';
+  const wasEditing = Boolean(editingRecordId);
+  resetRecordForm();
   await loadAll();
-  toast('Catatan medis tersimpan.');
+  toast(wasEditing ? 'Perubahan catatan medis tersimpan.' : 'Catatan medis tersimpan.');
 }
 
 async function deleteRecord(id) {
@@ -476,9 +674,10 @@ async function deleteRecord(id) {
     const { error } = await sb.from('medical_records').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
   } else {
-    records = records.filter(x => x.id !== id);
+    records = records.filter(x => String(x.id) !== String(id));
     saveLocal('records', records);
   }
+  if (String(editingRecordId) === String(id)) resetRecordForm();
   await loadAll();
   toast('Catatan dihapus.');
 }
@@ -511,7 +710,7 @@ async function deleteSchedule(id) {
     const { error } = await sb.from('schedules').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
   } else {
-    schedules = schedules.filter(x => x.id !== id);
+    schedules = schedules.filter(x => String(x.id) !== String(id));
     saveLocal('schedules', schedules);
   }
   await loadAll();
@@ -520,10 +719,20 @@ async function deleteSchedule(id) {
 
 async function sendMessage(e) {
   e.preventDefault();
-  const body = $('msgInput').value.trim();
-  if (!body) return;
-  const sender_name = $('senderName').value.trim() || (currentUser?.user_metadata?.full_name || activeRole);
-  const payload = { sender_id: currentUser?.id || null, sender_role: activeRole, sender_name, body };
+  const rawInput = $('msgInput').value.trim();
+  if (!rawInput) return;
+
+  const official = isOfficialUser();
+  const sender_name = official
+    ? OFFICIAL_NAME
+    : ($('senderName').value.trim() || (currentUser?.user_metadata?.full_name || activeRole));
+  const sender_role = official ? OFFICIAL_NAME : activeRole;
+
+  const ref = replyToId ? messages.find(x => String(x.id) === String(replyToId)) : null;
+  const bodyWithReply = ref ? `↳ @${ref.sender_name || ref.sender_role}: ${rawInput}` : rawInput;
+  const finalBody = `[Ruang: ${activeRoom}] ${bodyWithReply}`;
+  const payload = { sender_id: currentUser?.id || null, sender_role, sender_name, body: finalBody };
+
   if (sb) {
     const { error } = await sb.from('messages').insert(payload);
     if (error) return toast('Gagal kirim pesan: ' + error.message);
@@ -532,13 +741,63 @@ async function sendMessage(e) {
     saveLocal('messages', messages);
   }
   $('msgInput').value = '';
+  clearReply();
   await loadMessages();
   renderStats();
+}
+
+async function deleteMessage(id) {
+  if (sb) {
+    const { data, error } = await sb.from('messages').delete().eq('id', id).select();
+    if (error) return toast('Gagal hapus pesan: ' + error.message);
+    if (!data || !data.length) {
+      return toast('Pesan tidak terhapus di Supabase. Tambahkan policy DELETE pada tabel messages (RLS).');
+    }
+  } else {
+    messages = messages.filter(x => String(x.id) !== String(id));
+    saveLocal('messages', messages);
+  }
+  if (String(replyToId) === String(id)) clearReply();
+  await loadMessages();
+  renderStats();
+  toast('Pesan dihapus.');
 }
 
 function patientName(id) {
   const p = patients.find(x => Number(x.id) === Number(id));
   return p ? `${p.name} (${p.mrn})` : 'Pasien #' + id;
+}
+
+function renderRoomList() {
+  const roomSet = new Set(['Umum']);
+  patients.forEach(p => { if (p.name) roomSet.add(p.name); });
+  messages.forEach(m => {
+    const r = parseRoomBody(m.body).room;
+    if (r) roomSet.add(r);
+  });
+  const rooms = Array.from(roomSet);
+  if (!rooms.includes(activeRoom)) activeRoom = rooms[0] || 'Umum';
+  $('roomCount').textContent = `${rooms.length} ruang`;
+
+  $('roomList').innerHTML = rooms.map(r => {
+    const msgs = messages.filter(m => parseRoomBody(m.body).room === r);
+    const last = msgs.length ? parseRoomBody(msgs[msgs.length - 1].body).text : 'Belum ada pesan';
+    const isAct = r === activeRoom;
+    return `<button type="button" class="room-item ${isAct ? 'active' : ''}" data-select-room="${esc(r)}">
+      <div class="avatar">${esc(initials(r))}</div>
+      <div class="room-meta">
+        <strong>${esc(r)}</strong>
+        <small>${esc(last.slice(0, 32))}</small>
+      </div>
+      <span class="online-dot">${msgs.length ? msgs.length : ''}</span>
+    </button>`;
+  }).join('');
+
+  const pMatch = patients.find(p => p.name === activeRoom);
+  $('activeRoomAvatar').textContent = initials(activeRoom);
+  $('activeRoomTitle').textContent = pMatch ? `Pasien: ${pMatch.name} (${pMatch.mrn})` : `Ruang: ${activeRoom}`;
+  $('activeRoomSub').textContent = pMatch ? 'Tanya jawab & tindak lanjut pasien' : 'Ruang diskusi umum';
+  $('activeRoomBadge').textContent = pMatch ? `ID: ${pMatch.mrn}` : 'Umum';
 }
 
 function renderPatients() {
@@ -554,18 +813,31 @@ function renderPatients() {
     </tr>
   `).join('') : '<tr><td colspan="5" class="empty">Belum ada data pasien.</td></tr>';
   const opts = '<option value="">Pilih pasien</option>' + patients.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.mrn)})</option>`).join('');
+  const prevR = $('rPatient').value;
+  const prevS = $('sPatient').value;
   $('rPatient').innerHTML = opts;
   $('sPatient').innerHTML = opts;
+  if (prevR) $('rPatient').value = prevR;
+  if (prevS) $('sPatient').value = prevS;
 }
 
 function renderRecords() {
   $('recordRows').innerHTML = records.length ? records.map(r => {
-    const cls = r.status === 'Selesai' ? 'tag' : 'tag warn';
+    const isDone = r.status === 'Selesai';
+    const cls = isDone ? 'tag' : 'tag warn';
+    const editBtn = !isDone
+      ? `<button class="btn soft" type="button" data-edit-record="${r.id}">Edit</button>`
+      : '';
     return `<tr>
-      <td>${esc(r.record_date || '-')}</td><td>${esc(patientName(r.patient_id))}</td>
-      <td>${esc(r.complaint || '-')}</td><td>${esc(r.plan || '-')}</td>
+      <td>${esc(r.record_date || '-')}</td>
+      <td>${esc(patientName(r.patient_id))}</td>
+      <td>${esc(r.complaint || '-')}</td>
+      <td>${esc(r.plan || '-')}</td>
       <td><span class="${cls}">${esc(r.status || 'Draft')}</span></td>
-      <td><button class="btn danger" type="button" data-del-record="${r.id}">Hapus</button></td>
+      <td>
+        ${editBtn}
+        <button class="btn danger" type="button" data-del-record="${r.id}">Hapus</button>
+      </td>
     </tr>`;
   }).join('') : '<tr><td colspan="6" class="empty">Belum ada catatan medis.</td></tr>';
 }
@@ -581,14 +853,53 @@ function renderSchedules() {
 }
 
 function renderMessages() {
-  $('messages').innerHTML = messages.length ? messages.map(m => {
-    const isMe = currentUser ? m.sender_id === currentUser.id : m.sender_role === activeRole;
+  renderRoomList();
+  const official = isOfficialUser();
+  const myName = ($('senderName').value || '').trim().toLowerCase();
+  const filtered = messages.filter(m => parseRoomBody(m.body).room === activeRoom);
+
+  $('messages').innerHTML = filtered.length ? filtered.map(m => {
+    const parsed = parseRoomBody(m.body);
+    const senderLower = (m.sender_name || '').trim().toLowerCase();
+    const isOfficialMsg = senderLower === OFFICIAL_NAME.toLowerCase() || (m.sender_role || '').trim().toLowerCase() === OFFICIAL_NAME.toLowerCase();
+    const isNurseMsg = isOfficialMsg || (m.sender_role || '').toLowerCase() === 'perawat' || (m.sender_role || '').toLowerCase() === 'admin';
+
+    const isMe = official
+      ? isOfficialMsg
+      : (currentUser && m.sender_id ? m.sender_id === currentUser.id : (myName ? senderLower === myName : (activeRole === 'Perawat' ? isNurseMsg : !isNurseMsg)));
+
     const t = m.created_at ? new Date(m.created_at).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) : '';
-    return `<div class="bubble ${isMe ? 'me' : ''}">
-      <strong>${esc(m.sender_name || m.sender_role || 'User')}</strong> · <span class="muted">${esc(m.sender_role || '')}</span>
-      <div>${esc(m.body)}</div><small>${esc(t)}</small>
+    const displaySender = isOfficialMsg ? OFFICIAL_NAME : (m.sender_name || m.sender_role || 'Pasien');
+
+    let quoteHtml = '';
+    let mainText = parsed.text;
+    if (mainText.startsWith('↳ @')) {
+      const idx = mainText.indexOf(':');
+      if (idx > 0) {
+        quoteHtml = `<div class="msg-quote">Membalas ${esc(mainText.slice(2, idx))}</div>`;
+        mainText = mainText.slice(idx + 1).trim();
+      }
+    }
+
+    const canDelete = official || !sb;
+    return `<div class="msg-row ${isMe ? 'me' : 'other'}">
+      <div class="avatar ${isNurseMsg ? 'nurse' : ''}">${esc(initials(displaySender))}</div>
+      <div class="msg-content">
+        <div class="msg-sender">${esc(displaySender)}${isOfficialMsg ? ' · Resmi' : ` (${esc(m.sender_role || 'Pasien')})`}</div>
+        <div class="bubble">
+          ${quoteHtml}
+          <div>${esc(mainText)}</div>
+        </div>
+        <div class="msg-foot">
+          <span>${esc(t)}</span>
+          <span class="msg-actions">
+            <button type="button" data-reply="${m.id}">Balas</button>
+            ${canDelete ? `<button type="button" class="del" data-del-msg="${m.id}">Hapus</button>` : ''}
+          </span>
+        </div>
+      </div>
     </div>`;
-  }).join('') : '<div class="empty">Belum ada pesan. Mulai percakapan.</div>';
+  }).join('') : `<div class="empty">Belum ada pesan di ruang "${esc(activeRoom)}". Mulai tanya jawab.</div>`;
   $('messages').scrollTop = $('messages').scrollHeight;
 }
 
@@ -635,6 +946,7 @@ async function loadAll() {
     }
   }
   patients = loadLocal('patients'); records = loadLocal('records'); schedules = loadLocal('schedules'); messages = loadLocal('messages');
+  seedDemoIfEmpty();
   renderAll();
 }
 
@@ -662,6 +974,9 @@ $('roleSelect').value = activeRole;
 $('roleSelect').addEventListener('change', () => {
   activeRole = $('roleSelect').value;
   localStorage.setItem('tc_role', activeRole);
+  if (!isOfficialUser()) {
+    $('senderName').value = activeRole === 'Perawat' ? 'Ns. Rina (Perawat)' : (activeRole === 'Pasien' ? activeRoom : activeRole);
+  }
   updateProfileUI();
   renderMessages();
   toast('Peran aktif: ' + activeRole);
@@ -677,16 +992,53 @@ $('cancelPatientBtn').addEventListener('click', hidePatientForm);
 $('savePatientBtn').addEventListener('click', savePatient);
 $('patientSearch').addEventListener('input', renderPatients);
 $('saveRecordBtn').addEventListener('click', saveRecord);
+$('cancelRecordBtn').addEventListener('click', resetRecordForm);
+$('cancelEditRecordBannerBtn').addEventListener('click', resetRecordForm);
 $('saveScheduleBtn').addEventListener('click', saveSchedule);
+$('cancelReplyBtn').addEventListener('click', clearReply);
 $('chatForm').addEventListener('submit', sendMessage);
 
 document.addEventListener('click', e => {
-  const editId = e.target.closest('[data-edit-patient]')?.dataset.editPatient;
-  if (editId) {
-    const p = patients.find(x => String(x.id) === String(editId));
+  const roomBtn = e.target.closest('[data-select-room]');
+  if (roomBtn) {
+    activeRoom = roomBtn.dataset.selectRoom || 'Umum';
+    localStorage.setItem('tc_room', activeRoom);
+    clearReply();
+    renderMessages();
+    return;
+  }
+
+  const delMsgId = e.target.closest('[data-del-msg]')?.dataset.delMsg;
+  if (delMsgId) return deleteMessage(Number(delMsgId));
+
+  const replyId = e.target.closest('[data-reply]')?.dataset.reply;
+  if (replyId) {
+    const target = messages.find(x => String(x.id) === String(replyId));
+    if (target) {
+      const parsed = parseRoomBody(target.body);
+      replyToId = target.id;
+      $('replyText').textContent = `Membalas ${target.sender_name || target.sender_role}: "${parsed.text.slice(0, 60)}"`;
+      $('replyBar').classList.remove('hidden');
+      $('msgInput').placeholder = `Tulis balasan untuk ${target.sender_name || target.sender_role}...`;
+      $('msgInput').focus();
+    }
+    return;
+  }
+
+  const editPatientId = e.target.closest('[data-edit-patient]')?.dataset.editPatient;
+  if (editPatientId) {
+    const p = patients.find(x => String(x.id) === String(editPatientId));
     if (p) showPatientForm(p);
     return;
   }
+
+  const editRecId = e.target.closest('[data-edit-record]')?.dataset.editRecord;
+  if (editRecId) {
+    const r = records.find(x => String(x.id) === String(editRecId));
+    if (r) startEditRecord(r);
+    return;
+  }
+
   const delP = e.target.closest('[data-del-patient]')?.dataset.delPatient;
   if (delP) return deletePatient(Number(delP));
   const delR = e.target.closest('[data-del-record]')?.dataset.delRecord;
