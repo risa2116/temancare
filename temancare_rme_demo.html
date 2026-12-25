@@ -52,6 +52,9 @@ th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5p
 td button{margin-right:4px;margin-bottom:4px;padding:6px 10px;font-size:12px}
 .tag{display:inline-block;border-radius:20px;background:#eaf6f0;color:#428666;padding:5px 9px;font-size:11px;font-weight:700}
 .tag.warn{background:#fff3d9;color:#8a6318}
+.status-select{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;outline:none}
+.status-select.open{background:#fff3d9;color:#8a6318;border-color:#f0d8a1}
+.status-select.done{background:#eaf6f0;color:#428666;border-color:#bddfce}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px}
 .field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);outline:none}
@@ -127,7 +130,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
 @media(max-width:500px){
   .cards{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:20px}
   .welcome{padding:18px}.welcome h1{font-size:20px}.welcome .symbol{font-size:35px}
-  .formgrid{grid-template-columns:1fr}table{min-width:600px}.tablewrap{overflow:auto}.top h2{font-size:14px}
+  .formgrid{grid-template-columns:1fr}table{min-width:650px}.tablewrap{overflow:auto}.top h2{font-size:14px}
   .sender-mini{max-width:none;width:100%}
 }
 </style>
@@ -274,7 +277,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead">
             <div>
               <h3>Komunikasi Pasien &amp; Perawat</h3>
-              <small class="muted">Sinkronisasi real-time antarperangkat • Klik <b>Balas</b> pada pesan pasien untuk membalas</small>
+              <small class="muted">Sinkronisasi real-time • Klik <b>Balas</b> untuk membalas atau <b>Hapus</b> untuk menghapus pesan</small>
             </div>
             <span class="tag" id="rtTag">Menghubungkan...</span>
           </div>
@@ -326,12 +329,24 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
 
       <section id="schedule" class="page hidden">
         <div class="panel">
-          <div class="panelhead"><h3>Tambah Jadwal Kontrol</h3></div>
+          <div class="panelhead">
+            <div>
+              <h3>Tambah Jadwal Kontrol</h3>
+              <small class="muted">Pilih status <b>Open</b> atau <b>Done</b> saat menambah maupun langsung di tabel jadwal.</small>
+            </div>
+          </div>
           <div class="formgrid">
             <div class="field"><label for="sPatient">Pasien *</label><select id="sPatient"></select></div>
             <div class="field"><label for="sDate">Tanggal *</label><input id="sDate" type="date"></div>
             <div class="field"><label for="sTime">Waktu</label><input id="sTime" type="time"></div>
             <div class="field"><label for="sPurpose">Keperluan</label><input id="sPurpose" placeholder="Contoh: Kontrol rutin (demo)"></div>
+            <div class="field">
+              <label for="sStatus">Status</label>
+              <select id="sStatus">
+                <option value="Open">Open</option>
+                <option value="Done">Done</option>
+              </select>
+            </div>
           </div>
           <div class="actions"><button class="btn primary" id="saveScheduleBtn" type="button">Simpan Jadwal</button></div>
         </div>
@@ -339,7 +354,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead"><h3>Daftar jadwal</h3></div>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Status</th><th>Aksi</th></tr></thead>
               <tbody id="scheduleRows"></tbody>
             </table>
           </div>
@@ -388,6 +403,7 @@ const SUPABASE_CONFIG = {
 const OFFICIAL_NAME = 'TemanCare';
 const OFFICIAL_EMAIL = 'temancare@gmail.com';
 const ROOM_PREFIX_RE = /^\[Ruang:\s*([^\]]+)\]\s*/i;
+const STATUS_PREFIX_RE = /^\[Status:\s*(Open|Done)\]\s*/i;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -426,6 +442,22 @@ const parseRoomBody = raw => {
   const m = txt.match(ROOM_PREFIX_RE);
   if (m) return { room: m[1].trim() || 'Umum', text: txt.replace(ROOM_PREFIX_RE, '') };
   return { room: 'Umum', text: txt };
+};
+
+const parseSchedulePurpose = raw => {
+  const txt = String(raw ?? '');
+  const m = txt.match(STATUS_PREFIX_RE);
+  if (m) {
+    const st = m[1].toLowerCase() === 'done' ? 'Done' : 'Open';
+    return { status: st, purpose: txt.replace(STATUS_PREFIX_RE, '').trim() };
+  }
+  return { status: 'Open', purpose: txt };
+};
+
+const encodeSchedulePurpose = (status, purpose) => {
+  const cleanPurpose = parseSchedulePurpose(purpose).purpose || 'Kontrol rutin';
+  const cleanStatus = status === 'Done' ? 'Done' : 'Open';
+  return `[Status: ${cleanStatus}] ${cleanPurpose}`;
 };
 
 const titles = {
@@ -541,6 +573,13 @@ function seedDemoIfEmpty() {
       { id: 202, patient_id: 101, record_date: '2026-12-02', complaint: 'demam', plan: 'diberi paracetamol', nurse_name: 'Ns. Rina', status: 'Ditinjau' }
     ];
     saveLocal('records', records);
+  }
+  if (!schedules.length) {
+    schedules = [
+      { id: 401, patient_id: 101, schedule_date: '2000-02-05', schedule_time: '13:00:00', purpose: '[Status: Done] cek darah' },
+      { id: 402, patient_id: 101, schedule_date: '2026-12-24', schedule_time: '22:51:00', purpose: '[Status: Open] Cek lahi' }
+    ];
+    saveLocal('schedules', schedules);
   }
   if (!messages.length) {
     const now = Date.now();
@@ -686,11 +725,13 @@ async function saveSchedule() {
   const patient_id = Number($('sPatient').value);
   const schedule_date = $('sDate').value;
   if (!patient_id || !schedule_date) return toast('Pilih pasien dan tanggal.');
+  const rawPurpose = $('sPurpose').value.trim() || 'Kontrol rutin';
+  const statusVal = $('sStatus').value === 'Done' ? 'Done' : 'Open';
   const payload = {
     patient_id,
     schedule_date,
     schedule_time: $('sTime').value || null,
-    purpose: $('sPurpose').value.trim() || 'Kontrol rutin',
+    purpose: encodeSchedulePurpose(statusVal, rawPurpose),
     created_by: currentUser?.id || null
   };
   if (sb) {
@@ -701,8 +742,25 @@ async function saveSchedule() {
     saveLocal('schedules', schedules);
   }
   $('sPurpose').value = '';
+  $('sStatus').value = 'Open';
   await loadAll();
   toast('Jadwal tersimpan.');
+}
+
+async function updateScheduleStatus(id, newStatus) {
+  const target = schedules.find(x => String(x.id) === String(id));
+  if (!target) return;
+  const parsed = parseSchedulePurpose(target.purpose);
+  const updatedPurpose = encodeSchedulePurpose(newStatus, parsed.purpose);
+  if (sb) {
+    const { error } = await sb.from('schedules').update({ purpose: updatedPurpose }).eq('id', id);
+    if (error) return toast('Gagal ubah status jadwal: ' + error.message);
+  } else {
+    schedules = schedules.map(x => String(x.id) === String(id) ? { ...x, purpose: updatedPurpose } : x);
+    saveLocal('schedules', schedules);
+  }
+  await loadAll();
+  toast(`Status jadwal diubah menjadi ${newStatus}.`);
 }
 
 async function deleteSchedule(id) {
@@ -747,11 +805,12 @@ async function sendMessage(e) {
 }
 
 async function deleteMessage(id) {
+  if (!confirm('Hapus pesan ini?')) return;
   if (sb) {
     const { data, error } = await sb.from('messages').delete().eq('id', id).select();
     if (error) return toast('Gagal hapus pesan: ' + error.message);
     if (!data || !data.length) {
-      return toast('Pesan tidak terhapus di Supabase. Tambahkan policy DELETE pada tabel messages (RLS).');
+      return toast('Pesan tidak terhapus di Supabase. Pastikan policy DELETE pada tabel messages (RLS) sudah diizinkan.');
     }
   } else {
     messages = messages.filter(x => String(x.id) !== String(id));
@@ -843,13 +902,23 @@ function renderRecords() {
 }
 
 function renderSchedules() {
-  $('scheduleRows').innerHTML = schedules.length ? schedules.map(s => `
-    <tr>
-      <td>${esc(s.schedule_date || '-')}</td><td>${esc(s.schedule_time || '-')}</td>
-      <td>${esc(patientName(s.patient_id))}</td><td>${esc(s.purpose || '-')}</td>
+  $('scheduleRows').innerHTML = schedules.length ? schedules.map(s => {
+    const parsed = parseSchedulePurpose(s.purpose);
+    const isDone = parsed.status === 'Done';
+    return `<tr>
+      <td>${esc(s.schedule_date || '-')}</td>
+      <td>${esc(s.schedule_time || '-')}</td>
+      <td>${esc(patientName(s.patient_id))}</td>
+      <td>${esc(parsed.purpose || '-')}</td>
+      <td>
+        <select class="status-select ${isDone ? 'done' : 'open'}" data-schedule-status="${s.id}" aria-label="Status jadwal">
+          <option value="Open" ${!isDone ? 'selected' : ''}>Open</option>
+          <option value="Done" ${isDone ? 'selected' : ''}>Done</option>
+        </select>
+      </td>
       <td><button class="btn danger" type="button" data-del-schedule="${s.id}">Hapus</button></td>
-    </tr>
-  `).join('') : '<tr><td colspan="5" class="empty">Belum ada jadwal kontrol.</td></tr>';
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" class="empty">Belum ada jadwal kontrol.</td></tr>';
 }
 
 function renderMessages() {
@@ -881,7 +950,6 @@ function renderMessages() {
       }
     }
 
-    const canDelete = official || !sb;
     return `<div class="msg-row ${isMe ? 'me' : 'other'}">
       <div class="avatar ${isNurseMsg ? 'nurse' : ''}">${esc(initials(displaySender))}</div>
       <div class="msg-content">
@@ -894,7 +962,7 @@ function renderMessages() {
           <span>${esc(t)}</span>
           <span class="msg-actions">
             <button type="button" data-reply="${m.id}">Balas</button>
-            ${canDelete ? `<button type="button" class="del" data-del-msg="${m.id}">Hapus</button>` : ''}
+            <button type="button" class="del" data-del-msg="${m.id}">Hapus</button>
           </span>
         </div>
       </div>
@@ -997,6 +1065,13 @@ $('cancelEditRecordBannerBtn').addEventListener('click', resetRecordForm);
 $('saveScheduleBtn').addEventListener('click', saveSchedule);
 $('cancelReplyBtn').addEventListener('click', clearReply);
 $('chatForm').addEventListener('submit', sendMessage);
+
+document.addEventListener('change', e => {
+  const schedSel = e.target.closest('[data-schedule-status]');
+  if (schedSel) {
+    updateScheduleStatus(Number(schedSel.dataset.scheduleStatus), schedSel.value);
+  }
+});
 
 document.addEventListener('click', e => {
   const roomBtn = e.target.closest('[data-select-room]');
