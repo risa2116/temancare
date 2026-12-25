@@ -65,13 +65,17 @@ td button{margin-right:4px;margin-bottom:4px;padding:6px 10px;font-size:12px}
 .editing-banner{background:#fff3d9;border:1px solid #f1d9a2;color:#7a5612;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 
 /* Split Chat Layout */
-.chat-layout{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;min-height:520px}
+.chat-layout{display:grid;grid-template-columns:270px 1fr;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;min-height:520px}
 .chat-sidebar{border-right:1px solid var(--line);background:#fffcfe;display:flex;flex-direction:column}
-.chat-sidebar-head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.chat-sidebar-head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .room-list{flex:1;overflow:auto}
-.room-item{width:100%;border:0;background:transparent;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f7edf1;color:var(--ink);transition:.15s}
-.room-item:hover{background:#fff6fa}
-.room-item.active{background:var(--pale);border-left:4px solid var(--deep);padding-left:10px}
+.room-item-wrap{display:flex;align-items:center;border-bottom:1px solid #f7edf1;transition:.15s;padding-right:8px}
+.room-item-wrap:hover{background:#fff6fa}
+.room-item-wrap.active{background:var(--pale);border-left:4px solid var(--deep)}
+.room-item{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:12px 10px 12px 14px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.room-item-wrap.active .room-item{padding-left:10px}
+.room-del-btn{border:0;background:transparent;color:#b64b58;font-size:14px;font-weight:800;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.65;transition:.15s}
+.room-del-btn:hover{background:#ffe5e8;opacity:1}
 .avatar{width:38px;height:38px;border-radius:50%;background:#e9e3e8;color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
 .avatar.nurse{background:#f7dbe5;color:var(--deep)}
 .room-meta{min-width:0;flex:1}
@@ -125,7 +129,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
   .cards{grid-template-columns:repeat(2,1fr)}.content{padding:18px}
   .top{padding:0 18px;height:auto;min-height:70px;padding-top:10px;padding-bottom:10px}
   .chat-layout{grid-template-columns:1fr}
-  .chat-sidebar{border-right:0;border-bottom:1px solid var(--line);max-height:170px}
+  .chat-sidebar{border-right:0;border-bottom:1px solid var(--line);max-height:190px}
 }
 @media(max-width:500px){
   .cards{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:20px}
@@ -277,7 +281,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead">
             <div>
               <h3>Komunikasi Pasien &amp; Perawat</h3>
-              <small class="muted">Sinkronisasi real-time • Klik <b>Balas</b> untuk membalas atau <b>Hapus</b> untuk menghapus pesan</small>
+              <small class="muted">Sinkronisasi real-time • Klik <b>Balas</b> untuk membalas atau <b>Hapus</b> / <b>×</b> untuk menghapus pesan &amp; ruang Active Chat</small>
             </div>
             <span class="tag" id="rtTag">Menghubungkan...</span>
           </div>
@@ -422,6 +426,7 @@ try {
 }
 
 let patients = [], records = [], schedules = [], messages = [];
+let hiddenRooms = loadLocal('hidden_rooms');
 let currentUser = null;
 let rtChannel = null;
 let editingPatientId = null;
@@ -798,6 +803,10 @@ async function sendMessage(e) {
     messages.push({ id: Date.now(), ...payload, created_at: new Date().toISOString() });
     saveLocal('messages', messages);
   }
+  if (hiddenRooms.includes(activeRoom)) {
+    hiddenRooms = hiddenRooms.filter(r => r !== activeRoom);
+    saveLocal('hidden_rooms', hiddenRooms);
+  }
   $('msgInput').value = '';
   clearReply();
   await loadMessages();
@@ -822,6 +831,38 @@ async function deleteMessage(id) {
   toast('Pesan dihapus.');
 }
 
+async function deleteRoom(roomName) {
+  const roomMsgs = messages.filter(m => parseRoomBody(m.body).room === roomName);
+  const confirmText = roomMsgs.length
+    ? `Hapus ruang "${roomName}" beserta ${roomMsgs.length} pesan di dalamnya dari Active Chat?`
+    : `Hapus ruang "${roomName}" dari Active Chat?`;
+  if (!confirm(confirmText)) return;
+
+  if (roomMsgs.length) {
+    const ids = roomMsgs.map(m => m.id);
+    if (sb) {
+      const { error } = await sb.from('messages').delete().in('id', ids);
+      if (error) return toast('Gagal hapus pesan di ruang: ' + error.message);
+    } else {
+      messages = messages.filter(m => parseRoomBody(m.body).room !== roomName);
+      saveLocal('messages', messages);
+    }
+  }
+
+  if (!hiddenRooms.includes(roomName)) {
+    hiddenRooms.push(roomName);
+    saveLocal('hidden_rooms', hiddenRooms);
+  }
+
+  if (activeRoom === roomName) {
+    activeRoom = '';
+    clearReply();
+  }
+  await loadMessages();
+  renderStats();
+  toast(`Ruang "${roomName}" dihapus dari Active Chat.`);
+}
+
 function patientName(id) {
   const p = patients.find(x => Number(x.id) === Number(id));
   return p ? `${p.name} (${p.mrn})` : 'Pasien #' + id;
@@ -834,22 +875,33 @@ function renderRoomList() {
     const r = parseRoomBody(m.body).room;
     if (r) roomSet.add(r);
   });
-  const rooms = Array.from(roomSet);
-  if (!rooms.includes(activeRoom)) activeRoom = rooms[0] || 'Umum';
+  let rooms = Array.from(roomSet).filter(r => !hiddenRooms.includes(r));
+  if (!rooms.length) {
+    hiddenRooms = [];
+    saveLocal('hidden_rooms', hiddenRooms);
+    rooms = ['Umum'];
+  }
+  if (!rooms.includes(activeRoom)) {
+    activeRoom = rooms[0];
+    localStorage.setItem('tc_room', activeRoom);
+  }
   $('roomCount').textContent = `${rooms.length} ruang`;
 
   $('roomList').innerHTML = rooms.map(r => {
     const msgs = messages.filter(m => parseRoomBody(m.body).room === r);
     const last = msgs.length ? parseRoomBody(msgs[msgs.length - 1].body).text : 'Belum ada pesan';
     const isAct = r === activeRoom;
-    return `<button type="button" class="room-item ${isAct ? 'active' : ''}" data-select-room="${esc(r)}">
-      <div class="avatar">${esc(initials(r))}</div>
-      <div class="room-meta">
-        <strong>${esc(r)}</strong>
-        <small>${esc(last.slice(0, 32))}</small>
-      </div>
-      <span class="online-dot">${msgs.length ? msgs.length : ''}</span>
-    </button>`;
+    return `<div class="room-item-wrap ${isAct ? 'active' : ''}">
+      <button type="button" class="room-item" data-select-room="${esc(r)}">
+        <div class="avatar">${esc(initials(r))}</div>
+        <div class="room-meta">
+          <strong>${esc(r)}</strong>
+          <small>${esc(last.slice(0, 32))}</small>
+        </div>
+        <span class="online-dot">${msgs.length ? msgs.length : ''}</span>
+      </button>
+      <button type="button" class="room-del-btn" data-del-room="${esc(r)}" title="Hapus ruang ${esc(r)}" aria-label="Hapus ruang ${esc(r)}">×</button>
+    </div>`;
   }).join('');
 
   const pMatch = patients.find(p => p.name === activeRoom);
@@ -1074,6 +1126,9 @@ document.addEventListener('change', e => {
 });
 
 document.addEventListener('click', e => {
+  const delRoomName = e.target.closest('[data-del-room]')?.dataset.delRoom;
+  if (delRoomName) return deleteRoom(delRoomName);
+
   const roomBtn = e.target.closest('[data-select-room]');
   if (roomBtn) {
     activeRoom = roomBtn.dataset.selectRoom || 'Umum';
