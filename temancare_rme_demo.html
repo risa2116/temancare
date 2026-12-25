@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -117,8 +118,7 @@ td button{margin-right:4px;margin-bottom:4px;padding:6px 10px;font-size:12px}
 .notice{background:#fff8e8;border:1px solid #f1e1b9;color:#76613c;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:12px;margin-top:16px}
 .auth-overlay{position:fixed;inset:0;background:rgba(73,55,64,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
 .auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(73,55,64,.16)}
-.auth-card h3{margin:0 0 6px}
-.auth-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
+.auth-card h3{margin:0 0 18px;font-size:19px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#493740;color:#fff;padding:11px 16px;border-radius:10px;display:none;z-index:30}
 footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
 @media(max-width:850px){
@@ -144,21 +144,21 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
   <aside>
     <div class="logo"><i>♡</i><span>TemanCare</span></div>
     <div class="profile">
-      <strong id="sideName">Memuat...</strong>
-      <small id="sideRole">Petugas kesehatan</small>
+      <strong id="sideName">Pasien</strong>
+      <small id="sideRole">Akses: Pasien (Chat)</small>
       <small id="syncBadge">Mode: Lokal</small>
     </div>
     <div class="navlabel">MENU UTAMA</div>
     <nav class="nav">
-      <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
-      <button data-page="patients">♙ &nbsp; Data Pasien</button>
-      <button data-page="records">▤ &nbsp; Rekam Medis</button>
-      <button data-page="consult">♡ &nbsp; Komunikasi</button>
-      <button data-page="schedule">▦ &nbsp; Jadwal Kontrol</button>
+      <button class="active" data-page="dashboard">⌂   Dashboard</button>
+      <button data-page="patients">♙   Data Pasien</button>
+      <button data-page="records">▤   Rekam Medis</button>
+      <button data-page="consult">♡   Komunikasi</button>
+      <button data-page="schedule">▦   Jadwal Kontrol</button>
     </nav>
     <div class="navlabel">LAINNYA</div>
     <nav class="nav">
-      <button data-page="about">ⓘ &nbsp; Tentang Sistem</button>
+      <button data-page="about">ⓘ   Tentang Sistem</button>
     </nav>
   </aside>
 
@@ -166,12 +166,8 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
     <header class="top">
       <h2 id="pageTitle">Dashboard</h2>
       <div class="top-right">
-        <select class="role" id="roleSelect" aria-label="Pilih peran">
-          <option value="Perawat">Mode Perawat</option>
-          <option value="Pasien">Mode Pasien</option>
-          <option value="Admin">Mode Admin</option>
-        </select>
-        <button class="btn soft" id="authBtn" type="button">Masuk / Akun</button>
+        <span class="tag" id="roleBadge">Mode Pasien</span>
+        <button class="btn soft" id="authBtn" type="button">Masuk Admin</button>
         <button class="btn danger hidden" id="logoutBtn" type="button">Keluar</button>
         <span>🌸</span>
       </div>
@@ -195,11 +191,11 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
         <div class="panel">
           <div class="panelhead">
             <h3>Aktivitas terbaru</h3>
-            <button class="btn soft" id="managePatientsBtn" type="button">Kelola pasien</button>
+            <button class="btn soft" id="managePatientsBtn" type="button">Lihat pasien</button>
           </div>
           <div id="recentList" class="muted">Belum ada aktivitas. Tambahkan data pasien untuk memulai demo.</div>
         </div>
-        <div class="notice"><b>Penting:</b> Prototipe publik ini hanya untuk uji coba data fiktif. Penggunaan klinis nyata memerlukan RBAC ketat per baris (RLS), enkripsi, audit log, pencadangan, persetujuan pasien, dan kepatuhan regulasi RME.</div>
+        <div class="notice"><b>Penting:</b> Prototipe publik ini hanya untuk uji coba data fiktif. Untuk menghapus pesan/ruang atau mengubah data RME, silakan masuk dengan akun resmi TemanCare.</div>
       </section>
 
       <section id="patients" class="page hidden">
@@ -209,7 +205,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
               <h3>Data Pasien</h3>
               <small class="muted">Tersimpan bersama antar-user saat cloud aktif</small>
             </div>
-            <button class="btn primary" id="addPatientBtn" type="button">+ Tambah Pasien</button>
+            <button class="btn primary hidden" id="addPatientBtn" type="button">+ Tambah Pasien</button>
           </div>
           <div id="patientForm" class="hidden">
             <div class="formgrid">
@@ -233,7 +229,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           </div>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>Nama</th><th>No. RM</th><th>Tanggal lahir</th><th>Jenis kelamin</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Nama</th><th>No. RM</th><th>Tanggal lahir</th><th>Jenis kelamin</th><th class="admin-col">Aksi</th></tr></thead>
               <tbody id="patientRows"></tbody>
             </table>
           </div>
@@ -241,7 +237,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
       </section>
 
       <section id="records" class="page hidden">
-        <div class="panel" id="recordFormPanel">
+        <div class="panel hidden" id="recordFormPanel">
           <div class="panelhead">
             <div>
               <h3 id="recordFormTitle">Tambah Catatan Rekam Medis</h3>
@@ -257,7 +253,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
             <div class="field"><label for="rDate">Tanggal pemeriksaan</label><input id="rDate" type="date"></div>
             <div class="field"><label for="rComplaint">Keluhan utama</label><textarea id="rComplaint" placeholder="Isi contoh keluhan"></textarea></div>
             <div class="field"><label for="rPlan">Catatan tindakan / edukasi</label><textarea id="rPlan" placeholder="Isi contoh tindakan atau edukasi"></textarea></div>
-            <div class="field"><label for="rNurse">Nama petugas</label><input id="rNurse" placeholder="Contoh: Ns. Rina"></div>
+            <div class="field"><label for="rNurse">Nama petugas</label><input id="rNurse" placeholder="Contoh: TemanCare"></div>
             <div class="field"><label for="rStatus">Status</label><select id="rStatus"><option>Draft</option><option>Ditinjau</option><option>Selesai</option></select></div>
           </div>
           <div class="actions">
@@ -269,7 +265,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead"><h3>Riwayat catatan</h3></div>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>Tanggal</th><th>Pasien</th><th>Keluhan</th><th>Catatan</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Tanggal</th><th>Pasien</th><th>Keluhan</th><th>Catatan</th><th>Status</th><th class="admin-col">Aksi</th></tr></thead>
               <tbody id="recordRows"></tbody>
             </table>
           </div>
@@ -280,8 +276,8 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
         <div class="panel">
           <div class="panelhead">
             <div>
-              <h3>Komunikasi Pasien &amp; Perawat</h3>
-              <small class="muted">Sinkronisasi real-time • Klik <b>Balas</b> untuk membalas atau <b>Hapus</b> / <b>×</b> untuk menghapus pesan &amp; ruang Active Chat</small>
+              <h3>Komunikasi Pasien & Perawat</h3>
+              <small class="muted" id="chatSubHint">Anda masuk sebagai <b>Pasien</b> — Anda dapat mengirim dan membalas pesan.</small>
             </div>
             <span class="tag" id="rtTag">Menghubungkan...</span>
           </div>
@@ -301,7 +297,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
                   <div class="avatar" id="activeRoomAvatar">U</div>
                   <div>
                     <strong id="activeRoomTitle">Ruang Umum</strong>
-                    <small id="activeRoomSub">Diskusi umum &amp; tanya jawab pasien</small>
+                    <small id="activeRoomSub">Diskusi umum & tanya jawab pasien</small>
                   </div>
                 </div>
                 <span class="room-badge" id="activeRoomBadge">Demo Chat</span>
@@ -319,7 +315,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
               <form class="send-area" id="chatForm">
                 <div class="sender-mini">
                   <small>Mengirim sebagai:</small>
-                  <input id="senderName" placeholder="Contoh: Ns. Rina / Pasien Budi">
+                  <input id="senderName" placeholder="Nama Anda (Pasien)">
                 </div>
                 <div class="sendrow">
                   <input id="msgInput" maxlength="500" placeholder="Tulis pesan di sini..." required>
@@ -332,7 +328,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
       </section>
 
       <section id="schedule" class="page hidden">
-        <div class="panel">
+        <div class="panel hidden" id="scheduleFormPanel">
           <div class="panelhead">
             <div>
               <h3>Tambah Jadwal Kontrol</h3>
@@ -358,7 +354,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
           <div class="panelhead"><h3>Daftar jadwal</h3></div>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Tanggal</th><th>Waktu</th><th>Pasien</th><th>Keperluan</th><th>Status</th><th class="admin-col">Aksi</th></tr></thead>
               <tbody id="scheduleRows"></tbody>
             </table>
           </div>
@@ -369,7 +365,7 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
         <div class="panel">
           <h3>Tentang TemanCare</h3>
           <p>TemanCare terhubung ke Supabase Auth, PostgreSQL, dan Realtime agar beberapa pengguna dapat mengakses data serta membalas chat secara langsung.</p>
-          <p class="muted">Jika kredensial Supabase belum diisi atau gagal diakses, aplikasi otomatis berjalan pada mode lokal browser sebagai cadangan.</p>
+          <p class="muted">Pengguna tanpa login admin otomatis berada dalam mode <b>Pasien</b> (hanya dapat mengirim & membalas chat). Login dengan ID dan Password admin <b>TemanCare</b> untuk mengelola data dan menghapus pesan.</p>
         </div>
       </section>
     </div>
@@ -378,13 +374,18 @@ footer{padding:15px 30px;color:#a08d95;font-size:11px;text-align:center}
   </main>
 </div>
 
+<!-- MODAL LOGIN: HANYA ID & PASSWORD -->
 <div class="auth-overlay hidden" id="authModal">
   <div class="auth-card">
     <h3>Masuk / Daftar TemanCare</h3>
-    <p>Gunakan akun email agar data pasien, rekam medis, jadwal, dan chat tersimpan bersama di Supabase.</p>
-    <div class="field" style="margin-bottom:10px"><label for="authName">Nama tampilan</label><input id="authName" placeholder="Contoh: TemanCare"></div>
-    <div class="field" style="margin-bottom:10px"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="nama@contoh.com"></div>
-    <div class="field" style="margin-bottom:12px"><label for="authPassword">Password (min. 6 karakter)</label><input id="authPassword" type="password" placeholder="••••••••"></div>
+    <div class="field" style="margin-bottom:14px">
+      <label for="authId">ID</label>
+      <input id="authId" type="text" autocomplete="username">
+    </div>
+    <div class="field" style="margin-bottom:20px">
+      <label for="authPassword">Password (min. 6 karakter)</label>
+      <input id="authPassword" type="password" autocomplete="current-password">
+    </div>
     <div class="actions" style="justify-content:space-between">
       <button class="btn soft" id="closeAuthBtn" type="button">Tutup</button>
       <div style="display:flex;gap:8px">
@@ -404,13 +405,16 @@ const SUPABASE_CONFIG = {
   anonKey: 'sb_publishable_nKqdJXZ-2IE5i5i7X2NLsQ_9Y83eEgo'
 };
 
+// Kredensial Admin Resmi TemanCare
+const ADMIN_ID = 'TemanCare';
+const ADMIN_PASS = 'TemanCare';
 const OFFICIAL_NAME = 'TemanCare';
-const OFFICIAL_EMAIL = 'temancare@gmail.com';
+
 const ROOM_PREFIX_RE = /^\[Ruang:\s*([^\]]+)\]\s*/i;
 const STATUS_PREFIX_RE = /^\[Status:\s*(Open|Done)\]\s*/i;
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
 const loadLocal = k => { try { return JSON.parse(localStorage.getItem('tc_' + k) || '[]'); } catch { return []; } };
 const saveLocal = (k, v) => localStorage.setItem('tc_' + k, JSON.stringify(v));
 const initials = name => (String(name || 'U').trim().split(/\s+/).slice(0,2).map(w => w[0]?.toUpperCase() || '').join('') || 'U');
@@ -428,19 +432,15 @@ try {
 let patients = [], records = [], schedules = [], messages = [];
 let hiddenRooms = loadLocal('hidden_rooms');
 let currentUser = null;
+let isAdminSession = localStorage.getItem('tc_is_admin') === 'true';
 let rtChannel = null;
 let editingPatientId = null;
 let editingRecordId = null;
 let replyToId = null;
-let activeRole = localStorage.getItem('tc_role') || 'Perawat';
 let activeRoom = localStorage.getItem('tc_room') || 'Umum';
 
-const isOfficialUser = () => {
-  if (!currentUser) return false;
-  const email = (currentUser.email || '').trim().toLowerCase();
-  const metaName = (currentUser.user_metadata?.full_name || '').trim().toLowerCase();
-  return email === OFFICIAL_EMAIL || metaName === OFFICIAL_NAME.toLowerCase();
-};
+// Cek apakah pengguna masuk dengan ID & Password TemanCare
+const isOfficialAdmin = () => isAdminSession;
 
 const parseRoomBody = raw => {
   const txt = String(raw ?? '');
@@ -490,10 +490,15 @@ function go(page) {
   renderAll();
 }
 
-function openAuthModal() { $('authModal').classList.remove('hidden'); }
+function openAuthModal() {
+  $('authId').value = '';
+  $('authPassword').value = '';
+  $('authModal').classList.remove('hidden');
+}
 function closeAuthModal() { $('authModal').classList.add('hidden'); }
 
 function showPatientForm(p = null) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat mengubah data.');
   editingPatientId = p ? p.id : null;
   $('pName').value = p?.name || '';
   $('pMrn').value = p?.mrn || '';
@@ -510,6 +515,7 @@ function hidePatientForm() {
 }
 
 function startEditRecord(r) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat mengedit rekam medis.');
   editingRecordId = r.id;
   $('rPatient').value = String(r.patient_id || '');
   $('rDate').value = r.record_date || '';
@@ -543,26 +549,40 @@ function clearReply() {
 }
 
 function updateProfileUI() {
-  const official = isOfficialUser();
-  $('sideRole').textContent = official ? 'Akun Resmi · ' + activeRole : 'Peran: ' + activeRole;
-  if (sb && currentUser) {
-    const display = official ? OFFICIAL_NAME : (currentUser.user_metadata?.full_name || currentUser.email);
-    $('sideName').textContent = display;
-    $('syncBadge').textContent = 'Cloud: Terhubung';
+  const admin = isOfficialAdmin();
+
+  if (admin) {
+    $('sideName').textContent = OFFICIAL_NAME;
+    $('sideRole').textContent = 'Admin Resmi · Akses Penuh';
+    $('roleBadge').textContent = 'Admin TemanCare';
+    $('roleBadge').className = 'tag';
     $('authBtn').classList.add('hidden');
     $('logoutBtn').classList.remove('hidden');
-    $('senderName').value = display;
-    $('senderName').readOnly = official;
+    $('senderName').value = OFFICIAL_NAME;
+    $('senderName').readOnly = true;
+    $('chatSubHint').innerHTML = 'Mode <b>Admin TemanCare</b> • Anda dapat membalas, menghapus pesan, dan menghapus ruang Active Chat.';
   } else {
-    $('sideName').textContent = 'Pengguna Lokal';
-    $('syncBadge').textContent = sb ? 'Cloud: Tamu (Anon)' : 'Mode: Lokal';
+    $('sideName').textContent = currentUser?.user_metadata?.full_name || 'Pasien';
+    $('sideRole').textContent = 'Akses: Pasien (Chat Saja)';
+    $('roleBadge').textContent = 'Mode Pasien';
+    $('roleBadge').className = 'tag warn';
     $('authBtn').classList.remove('hidden');
     $('logoutBtn').classList.add('hidden');
-    if (!$('senderName').value.trim()) {
-      $('senderName').value = activeRole === 'Perawat' ? 'Ns. Rina (Perawat)' : activeRole;
+    if ($('senderName').value === OFFICIAL_NAME || !$('senderName').value.trim()) {
+      $('senderName').value = activeRoom && activeRoom !== 'Umum' ? activeRoom : 'Pasien';
     }
     $('senderName').readOnly = false;
+    $('chatSubHint').innerHTML = 'Anda masuk sebagai <b>Pasien</b> • Anda dapat mengirim dan membalas pesan.';
   }
+
+  $('syncBadge').textContent = sb ? 'Cloud: Terhubung' : 'Mode: Lokal';
+
+  // Tampilkan/sembunyikan form & kolom aksi khusus admin
+  $('addPatientBtn').classList.toggle('hidden', !admin);
+  if (!admin) hidePatientForm();
+  $('recordFormPanel').classList.toggle('hidden', !admin);
+  $('scheduleFormPanel').classList.toggle('hidden', !admin);
+  document.querySelectorAll('.admin-col').forEach(el => el.classList.toggle('hidden', !admin));
 }
 
 function seedDemoIfEmpty() {
@@ -574,25 +594,23 @@ function seedDemoIfEmpty() {
   }
   if (!records.length) {
     records = [
-      { id: 201, patient_id: 101, record_date: '2026-12-24', complaint: 'Sakit kepala', plan: 'Paracetamol', nurse_name: 'Ns. Rina', status: 'Selesai' },
-      { id: 202, patient_id: 101, record_date: '2026-12-02', complaint: 'demam', plan: 'diberi paracetamol', nurse_name: 'Ns. Rina', status: 'Ditinjau' }
+      { id: 201, patient_id: 101, record_date: '2026-12-24', complaint: 'Sakit kepala', plan: 'Paracetamol', nurse_name: 'TemanCare', status: 'Selesai' },
+      { id: 202, patient_id: 101, record_date: '2026-12-02', complaint: 'demam', plan: 'diberi paracetamol', nurse_name: 'TemanCare', status: 'Ditinjau' }
     ];
     saveLocal('records', records);
   }
   if (!schedules.length) {
     schedules = [
-      { id: 401, patient_id: 101, schedule_date: '2000-02-05', schedule_time: '13:00:00', purpose: '[Status: Done] cek darah' },
-      { id: 402, patient_id: 101, schedule_date: '2026-12-24', schedule_time: '22:51:00', purpose: '[Status: Open] Cek lahi' }
+      { id: 401, patient_id: 101, schedule_date: '2026-12-24', schedule_time: '13:00:00', purpose: '[Status: Done] cek darah' },
+      { id: 402, patient_id: 101, schedule_date: '2026-12-28', schedule_time: '10:00:00', purpose: '[Status: Open] Kontrol rutin' }
     ];
     saveLocal('schedules', schedules);
   }
   if (!messages.length) {
     const now = Date.now();
     messages = [
-      { id: 301, sender_role: 'Perawat', sender_name: 'Ns. Rina (Perawat)', body: '[Ruang: Risa Rahayu] Halo, selamat pagi Bu Risa. Ada yang bisa saya bantu terkait keluhan demamnya?', created_at: new Date(now - 6*60*1000).toISOString() },
-      { id: 302, sender_role: 'Pasien', sender_name: 'Risa Rahayu', body: '[Ruang: Risa Rahayu] Selamat pagi suster. Saya masih merasa pusing dan demam sejak semalam setelah minum paracetamol.', created_at: new Date(now - 4*60*1000).toISOString() },
-      { id: 303, sender_role: 'Perawat', sender_name: 'Ns. Rina (Perawat)', body: '[Ruang: Risa Rahayu] ↳ @Risa Rahayu: Baik Bu Risa, mohon istirahat dulu dan perbanyak minum air putih ya. Saya catat di rekam medis dan sampaikan ke dokter jaga.', created_at: new Date(now - 2*60*1000).toISOString() },
-      { id: 304, sender_role: 'Pasien', sender_name: 'Risa Rahayu', body: '[Ruang: Risa Rahayu] Baik suster, terima kasih banyak.', created_at: new Date(now - 1*60*1000).toISOString() }
+      { id: 301, sender_role: 'TemanCare', sender_name: 'TemanCare', body: '[Ruang: Risa Rahayu] Halo, selamat pagi Bu Risa. Ada yang bisa saya bantu terkait keluhan demamnya?', created_at: new Date(now - 6*60*1000).toISOString() },
+      { id: 302, sender_role: 'Pasien', sender_name: 'Risa Rahayu', body: '[Ruang: Risa Rahayu] Selamat pagi. Saya masih merasa pusing dan demam sejak semalam.', created_at: new Date(now - 4*60*1000).toISOString() }
     ];
     saveLocal('messages', messages);
     activeRoom = 'Risa Rahayu';
@@ -600,52 +618,75 @@ function seedDemoIfEmpty() {
 }
 
 async function signUpEmail() {
-  if (!sb) return toast('Supabase belum aktif; gunakan mode lokal.');
-  const full_name = $('authName').value.trim();
-  const email = $('authEmail').value.trim();
+  const idVal = $('authId').value.trim();
   const password = $('authPassword').value;
-  if (!email || password.length < 6) return toast('Isi email dan password min. 6 karakter.');
-  const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name } } });
+  if (idVal === ADMIN_ID && password === ADMIN_PASS) {
+    return signInEmail();
+  }
+  if (!sb) return toast('Supabase belum aktif; gunakan ID & Password admin TemanCare.');
+  if (!idVal || !idVal.includes('@') || password.length < 6) {
+    return toast('Untuk daftar pasien, isi email yang valid di kolom ID dan password min. 6 karakter.');
+  }
+  const { error } = await sb.auth.signUp({ email: idVal, password });
   if (error) return toast('Daftar gagal: ' + error.message);
-  toast('Pendaftaran berhasil. Cek email jika verifikasi aktif.');
+  toast('Pendaftaran berhasil. Silakan masuk.');
 }
 
 async function signInEmail() {
-  if (!sb) return toast('Supabase belum aktif; gunakan mode lokal.');
-  const email = $('authEmail').value.trim();
+  const idVal = $('authId').value.trim();
   const password = $('authPassword').value;
-  if (!email || !password) return toast('Isi email dan password.');
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) {
-    const msg = error.message || '';
-    if (msg.toLowerCase().includes('email not confirmed')) {
-      return toast('Email belum terkonfirmasi. Matikan Confirm email di Supabase Auth → Providers → Email atau konfirmasi user di dashboard Supabase.');
-    }
-    return toast('Masuk gagal: ' + msg);
+  if (!idVal || !password) return toast('Isi ID dan password.');
+
+  // Login Admin Resmi TemanCare
+  if (idVal === ADMIN_ID && password === ADMIN_PASS) {
+    isAdminSession = true;
+    localStorage.setItem('tc_is_admin', 'true');
+    closeAuthModal();
+    updateProfileUI();
+    renderAll();
+    toast('Berhasil masuk sebagai Admin TemanCare.');
+    return;
   }
-  currentUser = data?.user || null;
-  closeAuthModal();
-  updateProfileUI();
-  await loadAll();
-  toast('Berhasil masuk.');
+
+  // Selain TemanCare -> hanya sebagai pasien
+  if (sb && idVal.includes('@')) {
+    const { data, error } = await sb.auth.signInWithPassword({ email: idVal, password });
+    if (!error && data?.user) {
+      currentUser = data.user;
+      isAdminSession = false;
+      localStorage.setItem('tc_is_admin', 'false');
+      closeAuthModal();
+      updateProfileUI();
+      renderAll();
+      toast('Masuk sebagai Pasien.');
+      return;
+    }
+  }
+
+  isAdminSession = false;
+  localStorage.setItem('tc_is_admin', 'false');
+  toast('ID atau Password salah. Anda tetap berada di mode Pasien.');
 }
 
 async function signOut() {
-  if (!sb) return;
-  await sb.auth.signOut();
+  isAdminSession = false;
+  localStorage.setItem('tc_is_admin', 'false');
+  if (sb && currentUser) {
+    try { await sb.auth.signOut(); } catch (_) {}
+  }
   currentUser = null;
   updateProfileUI();
-  renderMessages();
-  toast('Keluar dari akun.');
+  renderAll();
+  toast('Keluar dari akun Admin. Kembali ke mode Pasien.');
 }
 
 async function savePatient() {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menyimpan data pasien.');
   const name = $('pName').value.trim();
   const mrn = $('pMrn').value.trim();
   if (!name || !mrn) return toast('Nama pasien dan No. RM wajib diisi.');
   const payload = {
-    name,
-    mrn,
+    name, mrn,
     dob: $('pDob').value || null,
     gender: $('pGender').value || null,
     phone: $('pPhone').value.trim() || null,
@@ -671,6 +712,7 @@ async function savePatient() {
 }
 
 async function deletePatient(id) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menghapus data.');
   if (sb) {
     const { error } = await sb.from('patients').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
@@ -683,6 +725,7 @@ async function deletePatient(id) {
 }
 
 async function saveRecord() {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat mengubah rekam medis.');
   const patient_id = Number($('rPatient').value);
   if (!patient_id) return toast('Pilih pasien terlebih dahulu.');
   const payload = {
@@ -690,7 +733,7 @@ async function saveRecord() {
     record_date: $('rDate').value || new Date().toISOString().slice(0, 10),
     complaint: $('rComplaint').value.trim(),
     plan: $('rPlan').value.trim(),
-    nurse_name: $('rNurse').value.trim() || activeRole,
+    nurse_name: $('rNurse').value.trim() || OFFICIAL_NAME,
     status: $('rStatus').value,
     created_by: currentUser?.id || null
   };
@@ -714,6 +757,7 @@ async function saveRecord() {
 }
 
 async function deleteRecord(id) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menghapus catatan.');
   if (sb) {
     const { error } = await sb.from('medical_records').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
@@ -727,6 +771,7 @@ async function deleteRecord(id) {
 }
 
 async function saveSchedule() {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menambah jadwal.');
   const patient_id = Number($('sPatient').value);
   const schedule_date = $('sDate').value;
   if (!patient_id || !schedule_date) return toast('Pilih pasien dan tanggal.');
@@ -753,6 +798,7 @@ async function saveSchedule() {
 }
 
 async function updateScheduleStatus(id, newStatus) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat mengubah status.');
   const target = schedules.find(x => String(x.id) === String(id));
   if (!target) return;
   const parsed = parseSchedulePurpose(target.purpose);
@@ -769,6 +815,7 @@ async function updateScheduleStatus(id, newStatus) {
 }
 
 async function deleteSchedule(id) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menghapus jadwal.');
   if (sb) {
     const { error } = await sb.from('schedules').delete().eq('id', id);
     if (error) return toast('Gagal hapus: ' + error.message);
@@ -785,11 +832,12 @@ async function sendMessage(e) {
   const rawInput = $('msgInput').value.trim();
   if (!rawInput) return;
 
-  const official = isOfficialUser();
-  const sender_name = official
+  const admin = isOfficialAdmin();
+  // Jika bukan admin TemanCare -> wajib sebagai Pasien
+  const sender_name = admin
     ? OFFICIAL_NAME
-    : ($('senderName').value.trim() || (currentUser?.user_metadata?.full_name || activeRole));
-  const sender_role = official ? OFFICIAL_NAME : activeRole;
+    : ($('senderName').value.trim() || 'Pasien');
+  const sender_role = admin ? OFFICIAL_NAME : 'Pasien';
 
   const ref = replyToId ? messages.find(x => String(x.id) === String(replyToId)) : null;
   const bodyWithReply = ref ? `↳ @${ref.sender_name || ref.sender_role}: ${rawInput}` : rawInput;
@@ -814,6 +862,7 @@ async function sendMessage(e) {
 }
 
 async function deleteMessage(id) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menghapus pesan.');
   if (!confirm('Hapus pesan ini?')) return;
   if (sb) {
     const { data, error } = await sb.from('messages').delete().eq('id', id).select();
@@ -832,6 +881,7 @@ async function deleteMessage(id) {
 }
 
 async function deleteRoom(roomName) {
+  if (!isOfficialAdmin()) return toast('Hanya admin TemanCare yang dapat menghapus ruang chat.');
   const roomMsgs = messages.filter(m => parseRoomBody(m.body).room === roomName);
   const confirmText = roomMsgs.length
     ? `Hapus ruang "${roomName}" beserta ${roomMsgs.length} pesan di dalamnya dari Active Chat?`
@@ -869,6 +919,7 @@ function patientName(id) {
 }
 
 function renderRoomList() {
+  const admin = isOfficialAdmin();
   const roomSet = new Set(['Umum']);
   patients.forEach(p => { if (p.name) roomSet.add(p.name); });
   messages.forEach(m => {
@@ -891,6 +942,9 @@ function renderRoomList() {
     const msgs = messages.filter(m => parseRoomBody(m.body).room === r);
     const last = msgs.length ? parseRoomBody(msgs[msgs.length - 1].body).text : 'Belum ada pesan';
     const isAct = r === activeRoom;
+    const delBtn = admin
+      ? `<button type="button" class="room-del-btn" data-del-room="${esc(r)}" title="Hapus ruang ${esc(r)}" aria-label="Hapus ruang ${esc(r)}">×</button>`
+      : '';
     return `<div class="room-item-wrap ${isAct ? 'active' : ''}">
       <button type="button" class="room-item" data-select-room="${esc(r)}">
         <div class="avatar">${esc(initials(r))}</div>
@@ -900,7 +954,7 @@ function renderRoomList() {
         </div>
         <span class="online-dot">${msgs.length ? msgs.length : ''}</span>
       </button>
-      <button type="button" class="room-del-btn" data-del-room="${esc(r)}" title="Hapus ruang ${esc(r)}" aria-label="Hapus ruang ${esc(r)}">×</button>
+      ${delBtn}
     </div>`;
   }).join('');
 
@@ -912,17 +966,19 @@ function renderRoomList() {
 }
 
 function renderPatients() {
+  const admin = isOfficialAdmin();
   const q = ($('patientSearch').value || '').toLowerCase();
   const list = patients.filter(p => !q || (p.name || '').toLowerCase().includes(q) || (p.mrn || '').toLowerCase().includes(q));
   $('patientRows').innerHTML = list.length ? list.map(p => `
     <tr>
       <td>${esc(p.name)}</td><td>${esc(p.mrn)}</td><td>${esc(p.dob || '-')}</td><td>${esc(p.gender || '-')}</td>
-      <td>
+      ${admin ? `<td>
         <button class="btn soft" type="button" data-edit-patient="${p.id}">Edit</button>
         <button class="btn danger" type="button" data-del-patient="${p.id}">Hapus</button>
-      </td>
+      </td>` : ''}
     </tr>
-  `).join('') : '<tr><td colspan="5" class="empty">Belum ada data pasien.</td></tr>';
+  `).join('') : `<tr><td colspan="${admin ? 5 : 4}" class="empty">Belum ada data pasien.</td></tr>`;
+
   const opts = '<option value="">Pilih pasien</option>' + patients.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.mrn)})</option>`).join('');
   const prevR = $('rPatient').value;
   const prevS = $('sPatient').value;
@@ -933,10 +989,11 @@ function renderPatients() {
 }
 
 function renderRecords() {
+  const admin = isOfficialAdmin();
   $('recordRows').innerHTML = records.length ? records.map(r => {
     const isDone = r.status === 'Selesai';
     const cls = isDone ? 'tag' : 'tag warn';
-    const editBtn = !isDone
+    const editBtn = (!isDone && admin)
       ? `<button class="btn soft" type="button" data-edit-record="${r.id}">Edit</button>`
       : '';
     return `<tr>
@@ -945,37 +1002,39 @@ function renderRecords() {
       <td>${esc(r.complaint || '-')}</td>
       <td>${esc(r.plan || '-')}</td>
       <td><span class="${cls}">${esc(r.status || 'Draft')}</span></td>
-      <td>
+      ${admin ? `<td>
         ${editBtn}
         <button class="btn danger" type="button" data-del-record="${r.id}">Hapus</button>
-      </td>
+      </td>` : ''}
     </tr>`;
-  }).join('') : '<tr><td colspan="6" class="empty">Belum ada catatan medis.</td></tr>';
+  }).join('') : `<tr><td colspan="${admin ? 6 : 5}" class="empty">Belum ada catatan medis.</td></tr>`;
 }
 
 function renderSchedules() {
+  const admin = isOfficialAdmin();
   $('scheduleRows').innerHTML = schedules.length ? schedules.map(s => {
     const parsed = parseSchedulePurpose(s.purpose);
     const isDone = parsed.status === 'Done';
+    const statusCell = admin
+      ? `<select class="status-select ${isDone ? 'done' : 'open'}" data-schedule-status="${s.id}" aria-label="Status jadwal">
+          <option value="Open" ${!isDone ? 'selected' : ''}>Open</option>
+          <option value="Done" ${isDone ? 'selected' : ''}>Done</option>
+        </select>`
+      : `<span class="tag ${isDone ? '' : 'warn'}">${isDone ? 'Done' : 'Open'}</span>`;
     return `<tr>
       <td>${esc(s.schedule_date || '-')}</td>
       <td>${esc(s.schedule_time || '-')}</td>
       <td>${esc(patientName(s.patient_id))}</td>
       <td>${esc(parsed.purpose || '-')}</td>
-      <td>
-        <select class="status-select ${isDone ? 'done' : 'open'}" data-schedule-status="${s.id}" aria-label="Status jadwal">
-          <option value="Open" ${!isDone ? 'selected' : ''}>Open</option>
-          <option value="Done" ${isDone ? 'selected' : ''}>Done</option>
-        </select>
-      </td>
-      <td><button class="btn danger" type="button" data-del-schedule="${s.id}">Hapus</button></td>
+      <td>${statusCell}</td>
+      ${admin ? `<td><button class="btn danger" type="button" data-del-schedule="${s.id}">Hapus</button></td>` : ''}
     </tr>`;
-  }).join('') : '<tr><td colspan="6" class="empty">Belum ada jadwal kontrol.</td></tr>';
+  }).join('') : `<tr><td colspan="${admin ? 6 : 5}" class="empty">Belum ada jadwal kontrol.</td></tr>`;
 }
 
 function renderMessages() {
   renderRoomList();
-  const official = isOfficialUser();
+  const admin = isOfficialAdmin();
   const myName = ($('senderName').value || '').trim().toLowerCase();
   const filtered = messages.filter(m => parseRoomBody(m.body).room === activeRoom);
 
@@ -983,11 +1042,10 @@ function renderMessages() {
     const parsed = parseRoomBody(m.body);
     const senderLower = (m.sender_name || '').trim().toLowerCase();
     const isOfficialMsg = senderLower === OFFICIAL_NAME.toLowerCase() || (m.sender_role || '').trim().toLowerCase() === OFFICIAL_NAME.toLowerCase();
-    const isNurseMsg = isOfficialMsg || (m.sender_role || '').toLowerCase() === 'perawat' || (m.sender_role || '').toLowerCase() === 'admin';
 
-    const isMe = official
+    const isMe = admin
       ? isOfficialMsg
-      : (currentUser && m.sender_id ? m.sender_id === currentUser.id : (myName ? senderLower === myName : (activeRole === 'Perawat' ? isNurseMsg : !isNurseMsg)));
+      : (!isOfficialMsg && (myName ? senderLower === myName : (m.sender_role || 'Pasien') === 'Pasien'));
 
     const t = m.created_at ? new Date(m.created_at).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) : '';
     const displaySender = isOfficialMsg ? OFFICIAL_NAME : (m.sender_name || m.sender_role || 'Pasien');
@@ -1002,10 +1060,14 @@ function renderMessages() {
       }
     }
 
+    const delBtn = admin
+      ? `<button type="button" class="del" data-del-msg="${m.id}">Hapus</button>`
+      : '';
+
     return `<div class="msg-row ${isMe ? 'me' : 'other'}">
-      <div class="avatar ${isNurseMsg ? 'nurse' : ''}">${esc(initials(displaySender))}</div>
+      <div class="avatar ${isOfficialMsg ? 'nurse' : ''}">${esc(initials(displaySender))}</div>
       <div class="msg-content">
-        <div class="msg-sender">${esc(displaySender)}${isOfficialMsg ? ' · Resmi' : ` (${esc(m.sender_role || 'Pasien')})`}</div>
+        <div class="msg-sender">${esc(displaySender)}${isOfficialMsg ? ' · Resmi' : ` (Pasien)`}</div>
         <div class="bubble">
           ${quoteHtml}
           <div>${esc(mainText)}</div>
@@ -1014,7 +1076,7 @@ function renderMessages() {
           <span>${esc(t)}</span>
           <span class="msg-actions">
             <button type="button" data-reply="${m.id}">Balas</button>
-            <button type="button" class="del" data-del-msg="${m.id}">Hapus</button>
+            ${delBtn}
           </span>
         </div>
       </div>
@@ -1090,17 +1152,6 @@ function setupRealtime() {
 }
 
 document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
-$('roleSelect').value = activeRole;
-$('roleSelect').addEventListener('change', () => {
-  activeRole = $('roleSelect').value;
-  localStorage.setItem('tc_role', activeRole);
-  if (!isOfficialUser()) {
-    $('senderName').value = activeRole === 'Perawat' ? 'Ns. Rina (Perawat)' : (activeRole === 'Pasien' ? activeRoom : activeRole);
-  }
-  updateProfileUI();
-  renderMessages();
-  toast('Peran aktif: ' + activeRole);
-});
 $('authBtn').addEventListener('click', openAuthModal);
 $('logoutBtn').addEventListener('click', signOut);
 $('closeAuthBtn').addEventListener('click', closeAuthModal);
